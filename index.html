@@ -6,49 +6,119 @@
 <title>eBay Live Tracker – claki_4</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e3e1dc;--acc:#2f5bea;--hi:#c0392b;--hi-bg:#fdecea;--mp:#d9822b;--mp-bg:#fdf1e4;--wh:#a2338f;--wh-bg:#f8e8f5;--lo:#7a7a72;--lo-bg:#efeee9;--ok:#2e7d32}
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e3e1dc;--acc:#2f5bea;--acc-bg:#eef2fd;--hi:#c0392b;--hi-bg:#fdecea;--mp:#b8651b;--mp-bg:#fdf1e4;--wh:#a2338f;--wh-bg:#f8e8f5;--lo:#6f6f68;--lo-bg:#efeee9;--ok:#2e7d32;--ok-bg:#f1f8f1}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header h1{font-size:16px;margin:0 auto 0 0}
-nav button,.btn{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
-main{padding:14px;max-width:1300px;margin:0 auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-size:20px}.stat span{color:var(--mute);font-size:12px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.filters input,.filters select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card)}
-.filters input[type=search]{flex:1;min-width:180px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
-th{background:#faf9f6;font-weight:600;cursor:pointer;white-space:nowrap}
-td.num{text-align:right;white-space:nowrap}
-td select,td input[type=text],td textarea{width:100%;font:inherit;font-size:13px;border:1px solid transparent;background:transparent;padding:3px;border-radius:6px}
-td select:hover,td textarea:hover,td input[type=text]:hover{border-color:var(--line)}
-td textarea{resize:vertical;min-height:28px}
-.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
-.f-unclear{background:var(--hi-bg);color:var(--hi)}.f-multipack,.f-knife{background:var(--mp-bg);color:var(--mp)}.f-wheel{background:var(--wh-bg);color:var(--wh)}.f-low{background:var(--lo-bg);color:var(--lo)}
-tr.recv td{background:#f3faf3}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 auto 0 0;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14px}
+.btn:hover{border-color:#c4c1b9}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.danger{color:var(--hi)}
+nav .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:14px;max-width:1600px;margin:0 auto 100px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;text-align:left;cursor:pointer}
+.stat:hover{border-color:#c4c1b9}
+.stat b{display:block;font-size:19px}.stat span{color:var(--mute);font-size:12px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input,.bar select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--card)}
+.bar input[type=search]{flex:1 1 240px;min-width:170px}
+.bar .grow{flex:1}
+.count{color:var(--mute);font-size:13px;margin:6px 2px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
+th{background:#faf9f6;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none;padding:7px 6px}
+th.sel,td.sel{width:30px;text-align:center;padding-top:8px}
+th.op,td.op{width:34px;cursor:default}
+td.num input[type=text]{text-align:right;min-width:70px}
+.w-item{min-width:230px}.w-notes{min-width:190px}.w-cat{min-width:150px}.w-plan{min-width:92px}.w-chk{min-width:158px}.w-on{white-space:nowrap}.w-sm{min-width:66px}.w-src{min-width:210px}.w-xs{min-width:58px}
+.rowsel{accent-color:var(--acc)}[data-f="received"]{accent-color:var(--ok)}
+td input[type=text],td input[type=date],td select,td textarea{width:100%;font-size:13.5px;border:1px solid transparent;background:transparent;padding:4px 5px;border-radius:6px;min-width:0}
+td input[type=date]{min-width:128px}
+td input[type=text]:hover,td input[type=date]:hover,td select:hover,td textarea:hover{border-color:var(--line);background:#fff}
+td input:focus,td select:focus,td textarea:focus{border-color:var(--acc);background:#fff;outline:none}
+td input[type=checkbox]{width:17px;height:17px;margin:6px 4px}
+td .ro{display:block;padding:5px 5px;white-space:nowrap}
+textarea{resize:vertical;field-sizing:content;display:block}
+td textarea{min-height:28px;line-height:18px;max-height:64px;overflow:hidden;resize:none}
+td textarea:focus{max-height:none;overflow:auto}
+input::placeholder,textarea::placeholder{color:#a9a69e}
+select.tag{border-radius:999px;font-size:12px}
+.f-unclear{background:var(--hi-bg)!important;color:var(--hi)}.f-multipack,.f-knife{background:var(--mp-bg)!important;color:var(--mp)}.f-wheel{background:var(--wh-bg)!important;color:var(--wh)}.f-low{background:var(--lo-bg)!important;color:var(--lo)}
+tr.recv td{background:var(--ok-bg)}
+tr.picked td{background:var(--acc-bg)!important}
+.lnk{background:none;border:0;padding:4px 0;color:var(--acc);cursor:pointer;text-align:left;font-size:13.5px}
+.lnk:hover{text-decoration:underline}
+.sub{color:var(--mute);font-size:11.5px}
+a.sub{color:var(--acc)}
+.ic{border:0;background:none;cursor:pointer;font-size:17px;line-height:1;padding:5px 7px;border-radius:6px;color:var(--mute)}
+.ic:hover{background:var(--bg);color:var(--ink)}
+.warn{color:var(--hi)}
+.ok{color:var(--ok)}
 .muted{color:var(--mute)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.panel h2{font-size:15px;margin:0 0 10px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.grid2 label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
-.grid2 input,.grid2 select,textarea.big{font:inherit;font-size:14px;padding:7px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
-textarea.big{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.panel h2{font-size:15px;margin:0 0 8px}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:3px 0}
+#bulk{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;z-index:15;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 20px)}
+#bulk b{font-size:13.5px;padding:0 4px}
+#bulk .btn,#bulk select{background:#33332f;color:#fff;border:1px solid #4a4a44;font-size:13px;padding:5px 8px;border-radius:7px}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:30;overflow-y:auto;padding:14px 16px 60px;transform:translateX(105%);transition:transform .18s;visibility:hidden}
+#dr.open{transform:none;visibility:visible}
+.dh{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
+.dh h2{font-size:16px;margin:0;flex:1;line-height:1.3}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+.fld.wide{grid-column:1/-1}
+.fld.chk{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.fld input[type=text],.fld input[type=date],.fld input[type=email],.fld input[type=password],.fld select,.fld textarea{border:1px solid var(--line);border-radius:7px;padding:7px 8px;font-size:14px;background:#fff;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--acc);outline:none}
+.fld textarea{min-height:60px}
+.fld .ro{font-size:14px;color:var(--ink);padding:7px 0}
+.sec{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.sec h3{font-size:14px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.sec h3 span{flex:1}
+.mini td{font-size:13px}.mini .w-item{min-width:170px}.mini .w-cat{min-width:128px}.mini .w-plan{min-width:84px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#mw{position:fixed;inset:0;background:rgba(20,20,18,.35);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:7vh 12px;overflow:auto}
+#mw .m{background:var(--card);border-radius:12px;padding:16px;width:min(580px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.m h2{font-size:16px;margin:0 0 12px}
+.m p{margin:0 0 10px}
+.merr{color:var(--hi);font-size:13px;min-height:1px}
+.lrow{display:flex;gap:4px;margin:3px 0}.lrow input{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-height:60vh;overflow:auto}
+.lgrid h4{margin:0 0 4px;font-size:13px}
+.pop{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:8px 12px;z-index:25;max-height:60vh;overflow:auto}
+.pop label{display:flex;gap:7px;align-items:center;padding:3px 0;font-size:13.5px;white-space:nowrap;cursor:pointer}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 12px;border-radius:9px;display:none;z-index:50;gap:12px;align-items:center;max-width:calc(100% - 20px)}
+#toast button{background:none;border:0;color:#a9bcff;font-weight:600;cursor:pointer;padding:0 2px}
+body.hasbulk #toast{bottom:84px}
 #login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-#login input{width:100%;padding:9px;margin:6px 0 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:20}
+#login input{width:100%;padding:9px;margin:6px 0 10px;border:1px solid var(--line);border-radius:8px}
 .hide{display:none!important}
+kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+.help{font-size:12.5px;color:var(--mute);margin:8px 2px 0}
 @media (max-width:760px){
-  table,thead,tbody,tr,td{display:block}thead{display:none}
-  tr{border-bottom:8px solid var(--bg);padding:6px 4px}
-  td{border:0;padding:3px 6px}
-  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}
-  td.num{text-align:left}
   header{position:static}
+  main{padding:10px}
+  .tw{background:none;border:0;overflow:visible}
+  table.main,table.main thead,table.main tbody,table.main tr,table.main td{display:block}
+  table.main thead{display:none}
+  table.main tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:6px 4px 6px 34px;display:grid;grid-template-columns:1fr 1fr;position:relative}
+  table.main td{border:0;padding:2px 4px}
+  table.main td.sel{position:absolute;left:4px;top:6px;width:auto;padding:0}
+  table.main td.op{position:absolute;right:2px;top:2px;width:auto}
+  table.main td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}
+  table.main td.wide{grid-column:1/-1;padding-right:34px}
+  table.main tr.recv{background:var(--ok-bg)}
+  table.main td.num input[type=text]{text-align:left}
+  .stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.stat span{font-size:11px}
+  .form{grid-template-columns:1fr}
+  .w-item,.w-notes{min-width:0}
 }
 </style>
 </head>
@@ -58,7 +128,7 @@ textarea.big{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospac
   <p class="muted">Sign in to see your wins.</p>
   <label>Email<input id="em" type="email" autocomplete="username"></label>
   <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
-  <button class="btn primary" id="go" style="width:100%">Sign in</button>
+  <button class="btn pri" id="go" style="width:100%">Sign in</button>
   <p id="lerr" style="color:var(--hi)"></p>
 </div>
 
@@ -66,242 +136,786 @@ textarea.big{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospac
 <header>
   <h1>eBay Live Tracker · claki_4</h1>
   <nav>
-    <button data-t="items" class="on">Items</button>
-    <button data-t="orders">Orders</button>
-    <button data-t="cats">By Category</button>
-    <button data-t="selling">Selling</button>
-    <button data-t="add">Add</button>
+    <button class="btn" data-tab="items">Items</button>
+    <button class="btn" data-tab="orders">Orders</button>
+    <button class="btn" data-tab="cats">By Category</button>
+    <button class="btn" data-tab="listings">Selling</button>
+    <button class="btn" data-tab="import">Import</button>
   </nav>
+  <button class="btn" id="undo" title="Undo (Ctrl/Cmd+Z)" disabled>↶ Undo</button>
+  <button class="btn" id="refresh" title="Reload from the database">⟳</button>
+  <button class="btn" data-act="lists" title="Edit dropdown lists">⚙ Lists</button>
   <button class="btn" id="out">Sign out</button>
 </header>
 <main>
   <div class="stats" id="stats"></div>
 
-  <section id="t-items">
-    <div class="filters">
-      <input type="search" id="q" placeholder="Search items, lot #, order #, notes…">
-      <select id="fc"><option value="">All categories</option></select>
-      <select id="ff"><option value="">Any check status</option><option value="High">Needs check – High</option><option value="Low">Needs check – Low</option><option value="none">No check needed</option></select>
-      <select id="fr"><option value="">Received or not</option><option value="no">Not received</option><option value="yes">Received</option></select>
-      <select id="fp"><option value="">Any plan</option><option value="none">No plan yet</option></select>
-    </div>
-    <table><thead><tr>
-      <th data-s="received">Rcvd</th><th data-s="item">Item</th><th data-s="category">Category</th><th data-s="plan">Plan</th>
-      <th data-s="est_cost">Est. cost</th><th data-s="live_date">Live date</th><th data-s="lot">Lot</th><th data-s="order_number">Order #</th>
-      <th data-s="needs_check">Needs check</th><th>Notes</th></tr></thead><tbody id="ib"></tbody></table>
-    <p class="muted" id="icount"></p>
+  <section id="t-items" data-zone="items">
+    <div class="bar" id="fb-items"></div>
+    <div class="tw"><table class="main"><thead id="h-items"></thead><tbody id="b-items"></tbody></table></div>
+    <div class="count" id="c-items"></div>
+    <p class="help">Click any cell to edit – changes save on their own. <kbd>Enter</kbd> saves and moves down, <kbd>Esc</kbd> cancels, <kbd>⋯</kbd> opens the full record. Tick rows to change many at once.</p>
   </section>
 
-  <section id="t-orders" class="hide">
-    <div class="filters">
-      <input type="search" id="oq" placeholder="Search orders…">
-      <select id="of"><option value="">Any check status</option><option value="High">Needs check – High</option><option value="Low">Needs check – Low</option><option value="none">No check needed</option></select>
-      <select id="os"><option value="">All sellers</option></select>
-    </div>
-    <table><thead><tr>
-      <th data-o="order_date">Order date</th><th data-o="lot">Lot</th><th data-o="live_date">Live date</th><th>Item won (from video)</th>
-      <th data-o="winning_bid">Bid</th><th data-o="order_total">Total</th><th>Order #</th><th data-o="seller">Seller</th><th>Winner check</th><th data-o="needs_check">Needs check</th><th>Notes</th></tr></thead><tbody id="ob"></tbody></table>
+  <section id="t-orders" data-zone="orders" class="hide">
+    <div class="bar" id="fb-orders"></div>
+    <div class="tw"><table class="main"><thead id="h-orders"></thead><tbody id="b-orders"></tbody></table></div>
+    <div class="count" id="c-orders"></div>
+    <p class="help">Click an order's item count to see and edit its items, add or split items, and re-split the cost. ⚠ means the item costs don't add up to the order total.</p>
   </section>
 
   <section id="t-cats" class="hide">
-    <table><thead><tr><th>Category</th><th>Items</th><th>Received</th><th>Not received</th><th>Est. cost</th><th>Keep</th><th>Gift</th><th>Sell</th><th>Return</th><th>PROBLEM</th><th>Other</th><th>No plan</th><th>High checks</th><th>Low checks</th></tr></thead><tbody id="cb"></tbody></table>
-    <p class="muted">Est. cost is each order's total (bid + shipping + tax) split evenly across the items in that order.</p>
+    <div class="tw"><table><thead><tr id="h-cats"></tr></thead><tbody id="b-cats"></tbody></table></div>
+    <p class="help">Click any number to see those items. Est. cost is each order's total (bid + shipping + tax) split across its items.</p>
   </section>
 
-  <section id="t-selling" class="hide">
+  <section id="t-listings" data-zone="listings" class="hide">
     <div class="stats" id="sstats"></div>
-    <div class="filters">
-      <input type="search" id="sq" placeholder="Search listings…">
-      <select id="sst"><option value="">All statuses</option><option>Active</option><option>Sold</option><option>Unsold</option><option>Ended</option></select>
-    </div>
-    <table><thead><tr>
-      <th data-l2="status">Status</th><th data-l2="title">Listing</th><th data-l2="list_price">Price</th><th data-l2="listed_date">Listed</th><th>Views · Watch</th>
-      <th data-l2="sold_date">Sold</th><th data-l2="sale_price">Sale</th><th>Fees + label</th><th data-l2="earnings">Earnings</th><th>Your cost</th><th>Profit</th><th>From your wins</th><th>Notes</th></tr></thead><tbody id="lb"></tbody></table>
-    <p class="muted">Earnings are what eBay pays you after its fees, ad fee and shipping label. Profit = earnings − your cost. Your cost comes from the linked item's Est. cost, or the cost you enter.</p>
-    <div class="panel" style="margin-top:14px">
-      <h2>Marked "Sell" but not listed yet</h2>
-      <div id="tolist" class="muted"></div>
-    </div>
+    <div class="bar" id="fb-listings"></div>
+    <div class="tw"><table class="main"><thead id="h-listings"></thead><tbody id="b-listings"></tbody></table></div>
+    <div class="count" id="c-listings"></div>
+    <p class="help">Earnings = sale + shipping the buyer paid − eBay fees − ad fee − label (filled in automatically until you type your own). Profit = earnings − your cost; cost comes from the linked item unless you enter one.</p>
+    <div class="panel"><h2>Marked "Sell" but not listed yet</h2><div id="tolist" class="muted"></div></div>
   </section>
 
-  <section id="t-add" class="hide">
-    <div class="panel">
-      <h2>Add an order</h2>
-      <div class="grid2">
-        <label>Order number<input id="a_on" placeholder="12-34567-89012"></label>
-        <label>Lot #<input id="a_lot" placeholder="#123"></label>
-        <label>Order date<input id="a_od" type="date"></label>
-        <label>Live date<input id="a_ld" type="date"></label>
-        <label>Seller<input id="a_sel"></label>
-        <label>Winning bid<input id="a_bid" type="number" step="0.01"></label>
-        <label>Order total<input id="a_tot" type="number" step="0.01"></label>
-        <label>Needs check<select id="a_nc"></select></label>
-      </div>
-      <div class="grid2" style="margin-top:8px">
-        <label style="grid-column:1/-1">Item won (from video)<input id="a_iw"></label>
-        <label style="grid-column:1/-1">Items – one per line (cost is split evenly)<textarea class="big" id="a_items" style="min-height:80px;font-family:inherit"></textarea></label>
-        <label>Category for these items<select id="a_cat"></select></label>
-        <label style="grid-column:span 2">Notes<input id="a_notes"></label>
-      </div>
-      <p><button class="btn primary" id="a_save">Save order</button></p>
+  <section id="t-import" class="hide">
+    <div class="panel" style="margin-top:0">
+      <h2>Add an order by hand</h2>
+      <p class="muted">Use <b>＋ Order</b> on the Orders tab, or click here:</p>
+      <button class="btn pri" data-act="newOrder">＋ Add an order</button>
     </div>
     <div class="panel">
       <h2>Bulk import (JSON)</h2>
-      <p class="muted">Paste <code>{"orders":[…],"items":[…],"listings":[…]}</code> using the same field names as the database. Orders already in the tracker are skipped.</p>
-      <textarea class="big" id="bulk"></textarea>
-      <p><button class="btn primary" id="bulkgo">Import</button> <span id="bulkmsg" class="muted"></span></p>
+      <p class="muted">Paste <code>{"orders":[…],"items":[…],"listings":[…]}</code> using the same field names as the database. Orders already in the tracker are skipped; listings are added or updated by eBay item #.</p>
+      <textarea id="bulkjson" style="width:100%;min-height:150px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+      <p><button class="btn pri" data-act="import">Import</button> <span id="bulkmsg" class="muted"></span></p>
     </div>
   </section>
 </main>
 </div>
-<div id="toast"></div>
+
+<div id="bulk" class="hide"></div>
+<aside id="dr" data-zone="dr" aria-label="Details"></aside>
+<div id="mw" class="hide"></div>
+<div id="pop" class="pop hide"></div>
+<div id="toast" role="status"></div>
+<datalist id="dl-sellers"></datalist>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const CATS=["Kitchen","Health & personal care","Cameras, drones & projectors","Toys & collectibles","Power & charging","Lighting","Audio","Home & tools","Gadgets & tech","Clothing & apparel","Unidentified"];
-const PLANS=["Keep","Gift","Sell","Return","PROBLEM","Other"];
-const FLAGS=["High – item unclear","High – multipack","High – knife guess","High – wheel spin","Low – soft ID","Low – no trophy shown","Low – name masked"];
+"use strict";
+/* ---------- setup ---------- */
+const DEF_LISTS={
+  category:["Kitchen","Health & personal care","Cameras, drones & projectors","Toys & collectibles","Power & charging","Lighting","Audio","Home & tools","Gadgets & tech","Clothing & apparel","Unidentified"],
+  plan:["Keep","Gift","Sell","Return","PROBLEM","Other"],
+  needs_check:["High – item unclear","High – multipack","High – knife guess","High – wheel spin","Low – soft ID","Low – no trophy shown","Low – name masked"],
+  status:["Draft","Active","Sold","Unsold","Ended","Returned"],
+  winner_check:["Won (trophy shown)","Winning at close; bid = order price","Not confirmed"]
+};
+const LIST_NAMES={category:"Categories",plan:"Plans",needs_check:"Needs-check flags",status:"Listing statuses",winner_check:"Winner checks"};
+const LIST_USES={category:[["items","category"]],plan:[["items","plan"]],needs_check:[["items","needs_check"],["orders","needs_check"]],status:[["listings","status"]],winner_check:[["orders","winner_check"]]};
+const KEY={items:"id",orders:"order_number",listings:"item_id"};
+const NAME={items:["item","items"],orders:["order","orders"],listings:["listing","listings"]};
 const sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_KEY);
-let O=[],I=[],LS=[],OM={},sortL={k:"listed_date",d:-1},sortI={k:"",d:1},sortO={k:"order_date",d:-1};
-const $=s=>document.querySelector(s),esc=s=>(s??"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const money=n=>n==null?"":"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",1800)};
-const fcls=f=>!f?"":f.includes("unclear")?"f-unclear":f.includes("multipack")?"f-multipack":f.includes("knife")?"f-knife":f.includes("wheel")?"f-wheel":"f-low";
-const opts=(list,v,blank)=>(blank?`<option value="">${blank}</option>`:"")+list.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+let L=JSON.parse(JSON.stringify(DEF_LISTS));
+let D={items:[],orders:[],listings:[]};
+let VIEW={items:null,orders:null,listings:null};
+const SEL={items:new Set(),orders:new Set(),listings:new Set()};
+const UNDO=[];let lastLoad=0,DRAWER=null,DIRTY=new Set(),lastPick={};
+let OM=new Map(),IM=new Map(),IBO=new Map(),LBI=new Map();
 
-async function boot(){
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session){$("#login").classList.remove("hide");return}
-  $("#app").classList.remove("hide");
-  CATS.forEach(c=>{$("#fc").insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`)});
-  PLANS.forEach(p=>{$("#fp").insertAdjacentHTML("beforeend",`<option>${p}</option>`)});
-  $("#a_nc").innerHTML=opts(FLAGS,"","None");$("#a_cat").innerHTML=opts(CATS,"Unidentified");
-  await load();
+const store={get(k,d){try{const v=localStorage.getItem("ebt:"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("ebt:"+k,JSON.stringify(v))}catch{}}};
+const S=Object.assign({tab:"items",f:{},sort:{},hide:{}},store.get("state",{}));
+for(const t of ["items","orders","listings"]){S.f[t]=S.f[t]||{};}
+S.sort.items=S.sort.items||{k:"",d:1};S.sort.orders=S.sort.orders||{k:"order_date",d:-1};S.sort.listings=S.sort.listings||{k:"listed_date",d:-1};
+const saveS=()=>store.set("state",S);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>(s??"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2=n=>Math.round(Number(n)*100)/100;
+const money=n=>n==null||n===""||isNaN(n)?"":"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const trunc=(s,n)=>{s=s||"";return s.length>n?s.slice(0,n-1)+"…":s};
+const today=()=>new Date().toLocaleDateString("en-CA");
+const fcls=f=>!f?"":f.includes("unclear")?"f-unclear":f.includes("multipack")?"f-multipack":f.includes("knife")?"f-knife":f.includes("wheel")?"f-wheel":"f-low";
+const get=(t,k)=>t==="items"?IM.get(String(k)):t==="orders"?OM.get(String(k)):D.listings.find(r=>String(r.item_id)===String(k));
+const keyOf=(t,r)=>String(r[KEY[t]]);
+const hay=(...a)=>a.join(" ").toLowerCase();
+const unitNo=u=>{const m=/^(\d+) of \d+$/.exec(u||"");return m?Number(m[1]):null};
+function indexes(){
+  OM=new Map(D.orders.map(o=>[String(o.order_number),o]));
+  IM=new Map(D.items.map(i=>[String(i.id),i]));
+  IBO=new Map();for(const i of D.items){if(!IBO.has(i.order_number))IBO.set(i.order_number,[]);IBO.get(i.order_number).push(i)}
+  for(const l of IBO.values())l.sort((a,b)=>(unitNo(a.unit)??1e9)-(unitNo(b.unit)??1e9)||a.id-b.id);
+  LBI=new Map();for(const l of D.listings)if(l.source_item_id!=null)LBI.set(String(l.source_item_id),l);
 }
-async function load(){
-  const all=async t=>{let out=[],from=0;for(;;){const {data,error}=await sb.from(t).select("*").range(from,from+999);if(error){toast(error.message);break}out=out.concat(data);if(data.length<1000)break;from+=1000}return out};
-  [O,I,LS]=await Promise.all([all("orders"),all("items"),all("listings")]);
-  OM=Object.fromEntries(O.map(o=>[o.order_number,o]));
-  I.forEach(i=>{i.live_date=OM[i.order_number]?.live_date;i.seller=OM[i.order_number]?.seller});
-  const sellers=[...new Set(O.map(o=>o.seller))].sort();$("#os").innerHTML=opts(sellers,"","All sellers");
-  render();
+const ord=i=>OM.get(String(i.order_number));
+const itemsOf=on=>IBO.get(on)||[];
+const lfees=l=>["ebay_fees","ad_fee","shipping_label"].reduce((a,f)=>a+Number(l[f]||0),0);
+const calcEarn=l=>l.sale_price==null?null:r2(Number(l.sale_price)+Number(l.buyer_shipping||0)-lfees(l));
+const earn=l=>l.earnings!=null?Number(l.earnings):calcEarn(l);
+const srcItem=l=>l.source_item_id!=null?IM.get(String(l.source_item_id)):null;
+const lcost=l=>l.cost!=null?Number(l.cost):(srcItem(l)?.est_cost!=null?Number(srcItem(l).est_cost):null);
+const profit=l=>l.status==="Sold"&&earn(l)!=null&&lcost(l)!=null?r2(earn(l)-lcost(l)):null;
+const itemLabel=i=>`${i.lot||""} · ${trunc(i.item,60)}${i.unit?` (${i.unit})`:""}`;
+function opts(list,v,blank,allowNew){
+  let a=list.slice();if(v!=null&&v!==""&&!a.includes(v))a.unshift(v);
+  return (blank!=null?`<option value="">${esc(blank)}</option>`:"")+a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${esc(x)}</option>`).join("")+(allowNew?`<option value="__new__">＋ New…</option>`:"");
+}
+
+/* ---------- column definitions ---------- */
+const DEFS={
+items:[
+  {f:"received",l:"Rcvd",ty:"check"},
+  {f:"item",l:"Item",ty:"area",wide:1,cls:"w-item"},
+  {f:"category",l:"Category",ty:"select",list:"category",cls:"w-cat"},
+  {f:"plan",l:"Plan",ty:"select",list:"plan",blank:"—",cls:"w-plan"},
+  {f:"est_cost",l:"Est. cost",ty:"money"},
+  {f:"live_date",l:"Live date",ty:"ro",v:i=>ord(i)?.live_date},
+  {f:"lot",l:"Lot",ty:"text",cls:"w-xs"},
+  {f:"unit",l:"Unit",ty:"text",opt:1,cls:"w-sm"},
+  {f:"order_number",l:"Order #",ty:"ro",cls:"w-on",v:i=>i.order_number,html:i=>`<button class="lnk" data-open="orders" data-key="${esc(i.order_number)}">${esc(i.order_number)}</button><div class="sub">${esc(ord(i)?.seller||"")}</div>`},
+  {f:"seller",l:"Seller",ty:"ro",v:i=>ord(i)?.seller,opt:1,hid:1},
+  {f:"listing",l:"Listing",ty:"ro",opt:1,hid:1,v:i=>LBI.get(String(i.id))?.status,html:i=>{const l=LBI.get(String(i.id));return l?`<button class="lnk" data-open="listings" data-key="${esc(l.item_id)}">${esc(l.status)}${l.list_price!=null?" · "+money(l.list_price):""}</button>`:""}},
+  {f:"needs_check",l:"Needs check",ty:"select",list:"needs_check",blank:"—",tag:1,cls:"w-chk"},
+  {f:"notes",l:"Notes",ty:"area",wide:1,cls:"w-notes"}
+],
+orders:[
+  {f:"order_date",l:"Order date",ty:"date"},
+  {f:"lot",l:"Lot",ty:"text",cls:"w-xs"},
+  {f:"live_date",l:"Live date",ty:"date"},
+  {f:"item_won",l:"Item won (from video)",ty:"area",wide:1,cls:"w-item"},
+  {f:"winning_bid",l:"Bid",ty:"money"},
+  {f:"order_total",l:"Total",ty:"money"},
+  {f:"n_items",l:"Items",ty:"ro",v:o=>itemsOf(o.order_number).length,html:o=>{const I=itemsOf(o.order_number),s=r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0)),bad=I.length&&o.order_total!=null&&Math.abs(s-Number(o.order_total))>0.015;return `<button class="lnk" data-open="orders" data-key="${esc(o.order_number)}">${I.length} item${I.length===1?"":"s"}</button>${bad?`<div class="sub warn" title="Item costs add up to ${money(s)}, order total is ${money(o.order_total)}">⚠ ${money(s)}</div>`:""}`}},
+  {f:"order_number",l:"Order #",ty:"text",key:1,cls:"w-on"},
+  {f:"seller",l:"Seller",ty:"text",dl:"dl-sellers"},
+  {f:"winner_check",l:"Winner check",ty:"select",list:"winner_check",blank:"—",opt:1,cls:"w-chk"},
+  {f:"needs_check",l:"Needs check",ty:"select",list:"needs_check",blank:"—",tag:1,cls:"w-chk"},
+  {f:"notes",l:"Notes",ty:"area",wide:1,cls:"w-notes"}
+],
+listings:[
+  {f:"status",l:"Status",ty:"select",list:"status",cls:"w-plan"},
+  {f:"title",l:"Listing",ty:"area",wide:1,cls:"w-item",after:l=>String(l.item_id).startsWith("draft-")?`<span class="sub">draft – no eBay # yet</span>`:`<a class="sub" href="https://www.ebay.com/itm/${encodeURIComponent(l.item_id)}" target="_blank" rel="noopener">eBay ${esc(l.item_id)} ↗</a>`},
+  {f:"item_id",l:"eBay item #",ty:"text",key:1,opt:1,hid:1},
+  {f:"list_price",l:"Price",ty:"money"},
+  {f:"best_offer",l:"Best offer",ty:"check",opt:1,hid:1},
+  {f:"listed_date",l:"Listed",ty:"date"},
+  {f:"views",l:"Views",ty:"int",opt:1},
+  {f:"watchers",l:"Watchers",ty:"int",opt:1},
+  {f:"sold_date",l:"Sold",ty:"date"},
+  {f:"sale_price",l:"Sale",ty:"money"},
+  {f:"buyer_shipping",l:"Buyer paid shipping",ty:"money",opt:1,hid:1},
+  {f:"ebay_fees",l:"eBay fees",ty:"money",opt:1,hid:1},
+  {f:"ad_fee",l:"Ad fee",ty:"money",opt:1,hid:1},
+  {f:"shipping_label",l:"Label",ty:"money",opt:1,hid:1},
+  {f:"fees",l:"Fees + label",ty:"ro",num:1,v:l=>l.sale_price!=null||lfees(l)?r2(lfees(l)):null,html:l=>l.sale_price!=null||lfees(l)?money(lfees(l)):""},
+  {f:"earnings",l:"Earnings",ty:"money",ph:l=>{const c=calcEarn(l);return c==null?"":c.toFixed(2)}},
+  {f:"cost",l:"Your cost",ty:"money",ph:l=>{const s=srcItem(l);return s&&s.est_cost!=null?Number(s.est_cost).toFixed(2):""}},
+  {f:"profit",l:"Profit",ty:"ro",num:1,v:profit,html:l=>{const p=profit(l);return p==null?"":`<span class="${p>=0?"ok":"warn"}">${money(p)}</span>`}},
+  {f:"source_item_id",l:"From your wins",ty:"itemref",cls:"w-src",v:l=>srcItem(l)?.item,html:l=>{const s=srcItem(l);return s?`<button class="lnk" data-open="items" data-key="${s.id}">${esc(itemLabel(s))}</button>`:`<button class="lnk" data-open="listings" data-key="${esc(l.item_id)}">link an item…</button>`}},
+  {f:"buyer",l:"Buyer",ty:"text",opt:1,hid:1},
+  {f:"sale_order_number",l:"Sale order #",ty:"text",opt:1,hid:1},
+  {f:"sale_status",l:"Sale status",ty:"text",opt:1,hid:1},
+  {f:"notes",l:"Notes",ty:"area",wide:1,cls:"w-notes"}
+]};
+const defOf=(t,f)=>DEFS[t].find(d=>d.f===f);
+function visDefs(t){const h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));return DEFS[t].filter(d=>!h.has(d.f))}
+
+function cellHTML(t,d,r,zone){
+  const v=d.v?d.v(r):r[d.f];
+  if(d.ty==="itemref"&&zone==="dr"){
+    const I=D.items.slice().sort((a,b)=>String(ord(b)?.live_date||"").localeCompare(String(ord(a)?.live_date||""))||a.id-b.id);
+    return `<select data-f="source_item_id" data-ty="id"><option value="">— not linked —</option>${I.map(i=>`<option value="${i.id}"${String(i.id)===String(r.source_item_id)?" selected":""}>${esc(itemLabel(i))}${i.est_cost!=null?" – "+money(i.est_cost):""}</option>`).join("")}</select>`;
+  }
+  if(d.html)return d.num?`<span class="ro">${d.html(r)}</span>`:d.html(r);
+  switch(d.ty){
+    case"check":return `<input type="checkbox" data-f="${d.f}"${v?" checked":""} aria-label="${esc(d.l)}">`;
+    case"text":return `<input type="text" data-f="${d.f}" value="${esc(v)}"${d.dl?` list="${d.dl}"`:""}>`;
+    case"area":return `<textarea data-f="${d.f}" rows="1">${esc(v)}</textarea>`;
+    case"money":case"int":{const ph=d.ph?d.ph(r):"";return `<input type="text" inputmode="decimal" data-f="${d.f}" data-ty="num" value="${v==null?"":d.ty==="money"?Number(v).toFixed(2):v}"${ph?` placeholder="${esc(ph)}" title="Calculated: ${esc(ph)} – type to override"`:""}>`}
+    case"date":return `<input type="date" data-f="${d.f}" value="${esc(v||"")}">`;
+    case"select":return `<select data-f="${d.f}"${d.tag?` class="tag ${fcls(v)}"`:""}>${opts(L[d.list],v,d.blank,true)}</select>`;
+    default:return `<span class="ro">${esc(v??"")}</span>`;
+  }
+}
+
+/* ---------- data load ---------- */
+async function fetchAll(t){let out=[],from=0;for(;;){const {data,error}=await sb.from(t).select("*").range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
+async function load(quiet){
+  try{
+    const [o,i,l,s]=await Promise.all([fetchAll("orders"),fetchAll("items"),fetchAll("listings"),sb.from("settings").select("*")]);
+    D={orders:o,items:i,listings:l};
+    const lists=(s.data||[]).find(x=>x.key==="lists");
+    L=JSON.parse(JSON.stringify(DEF_LISTS));if(lists?.value)for(const k in L)if(Array.isArray(lists.value[k]))L[k]=lists.value[k];
+    lastLoad=Date.now();
+    VIEW={items:null,orders:null,listings:null};
+    buildFilters();rerender(true);
+    if(quiet===true)toast("Up to date");
+  }catch(e){toast("Couldn't load: "+(e.message||e))}
+}
+
+/* ---------- filters ---------- */
+function sellers(){return [...new Set(D.orders.map(o=>o.seller).filter(Boolean))].sort()}
+function buildFilters(){
+  const f=S.f,sel=(t,k,label,list,extra="")=>`<select data-ff="${t}|${k}"><option value="">${label}</option>${extra}${list.map(x=>`<option value="${esc(x)}"${f[t][k]===x?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
+  const chk=t=>`<select data-ff="${t}|chk"><option value="">Any check status</option>${[["High","Needs check – High"],["Low","Needs check – Low"],["none","No check needed"]].map(([v,l])=>`<option value="${v}"${f[t].chk===v?" selected":""}>${l}</option>`).join("")}</select>`;
+  const tools=t=>`<span class="grow"></span><button class="btn pri" data-act="new" data-t="${t}">＋ ${t==="items"?"Item":t==="orders"?"Order":"Listing"}</button><button class="btn" data-act="cols" data-t="${t}">Columns</button><button class="btn" data-act="csv" data-t="${t}">Export CSV</button>`;
+  const q=(t,ph)=>`<input type="search" data-ff="${t}|q" placeholder="${ph}" value="${esc(f[t].q||"")}">`;
+  const clr=t=>`<button class="btn${Object.values(f[t]).some(Boolean)?"":" hide"}" data-act="clearF" data-t="${t}">Clear filters</button>`;
+  $("#fb-items").innerHTML=q("items","Search items, lot, order #, notes…")+sel("items","cat","All categories",L.category)+sel("items","plan","Any plan",L.plan,`<option value="none"${f.items.plan==="none"?" selected":""}>No plan yet</option>`)+chk("items")+`<select data-ff="items|rcv"><option value="">Received or not</option><option value="no"${f.items.rcv==="no"?" selected":""}>Not received</option><option value="yes"${f.items.rcv==="yes"?" selected":""}>Received</option></select>`+sel("items","seller","All sellers",sellers())+clr("items")+tools("items");
+  $("#fb-orders").innerHTML=q("orders","Search orders…")+chk("orders")+sel("orders","seller","All sellers",sellers())+`<select data-ff="orders|mis"><option value="">Any cost split</option><option value="yes"${f.orders.mis==="yes"?" selected":""}>⚠ Costs don't add up</option></select>`+clr("orders")+tools("orders");
+  $("#fb-listings").innerHTML=q("listings","Search listings…")+sel("listings","status","All statuses",L.status)+`<select data-ff="listings|linked"><option value="">Linked or not</option><option value="yes"${f.listings.linked==="yes"?" selected":""}>Linked to a win</option><option value="no"${f.listings.linked==="no"?" selected":""}>Not linked</option></select>`+clr("listings")+tools("listings");
+  $("#dl-sellers").innerHTML=sellers().map(s=>`<option value="${esc(s)}">`).join("");
+}
+const costMismatch=o=>{const I=itemsOf(o.order_number);if(!I.length||o.order_total==null)return false;return Math.abs(r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0))-Number(o.order_total))>0.015};
+const FL={
+  items:(i,f)=>(!f.cat||i.category===f.cat)&&(!f.plan||(f.plan==="none"?!i.plan:i.plan===f.plan))&&(!f.chk||(f.chk==="none"?!i.needs_check:(i.needs_check||"").startsWith(f.chk)))&&(!f.rcv||(f.rcv==="yes")===!!i.received)&&(!f.seller||ord(i)?.seller===f.seller)&&(!f.q||hay(i.item,i.lot,i.order_number,i.notes,i.category,i.plan,i.needs_check,ord(i)?.seller,ord(i)?.item_won).includes(f.q.toLowerCase())),
+  orders:(o,f)=>(!f.chk||(f.chk==="none"?!o.needs_check:(o.needs_check||"").startsWith(f.chk)))&&(!f.seller||o.seller===f.seller)&&(!f.mis||costMismatch(o))&&(!f.q||hay(o.item_won,o.lot,o.order_number,o.notes,o.seller,o.needs_check,itemsOf(o.order_number).map(i=>i.item).join(" ")).includes(f.q.toLowerCase())),
+  listings:(l,f)=>(!f.status||l.status===f.status)&&(!f.linked||(f.linked==="yes")===(l.source_item_id!=null))&&(!f.q||hay(l.title,l.item_id,l.notes,l.buyer,l.sale_order_number,srcItem(l)?.item).includes(f.q.toLowerCase()))
+};
+function sortVal(t,f,r){const d=defOf(t,f);if(!d)return r[f];const v=d.v?d.v(r):r[f];return (d.ty==="money"||d.ty==="int"||d.num)?(v==null||v===""?null:Number(v)):v}
+function sortRows(t,rows){
+  const {k,d}=S.sort[t];
+  const dflt={items:(a,b)=>String(ord(b)?.live_date||"").localeCompare(String(ord(a)?.live_date||""))||String(a.order_number).localeCompare(String(b.order_number))||(unitNo(a.unit)??0)-(unitNo(b.unit)??0)||a.id-b.id,orders:()=>0,listings:()=>0}[t];
+  return rows.slice().sort((a,b)=>{
+    if(!k)return dflt(a,b);
+    const x=sortVal(t,k,a),y=sortVal(t,k,b);
+    if(x==null||x===""){return (y==null||y==="")?dflt(a,b):1}
+    if(y==null||y==="")return -1;
+    const c=typeof x==="number"&&typeof y==="number"?x-y:typeof x==="boolean"?(x===y?0:x?-1:1):String(x).localeCompare(String(y),undefined,{numeric:true});
+    return c*d||dflt(a,b);
+  });
+}
+
+/* ---------- rendering ---------- */
+function capFocus(){
+  const a=document.activeElement;if(!a||!a.dataset||!a.dataset.f)return null;
+  const h=a.closest("[data-t][data-k]"),z=a.closest("[data-zone]");if(!h||!z)return null;
+  return {z:z.dataset.zone,t:h.dataset.t,k:h.dataset.k,f:a.dataset.f,val:a.type==="checkbox"?null:a.value,s:a.selectionStart,e:a.selectionEnd};
+}
+function restFocus(c){
+  if(!c)return;
+  const el=document.querySelector(`[data-zone="${c.z}"] [data-t="${c.t}"][data-k="${CSS.escape(c.k)}"] [data-f="${c.f}"]`);
+  if(!el)return;
+  if(c.val!=null&&el.value!==c.val&&el.tagName!=="SELECT")el.value=c.val;
+  el.focus({preventScroll:true});
+  try{if(c.s!=null)el.setSelectionRange(c.s,c.e)}catch{}
+}
+function rowHTML(t,r,vis){
+  const k=keyOf(t,r);
+  return `<tr data-t="${t}" data-k="${esc(k)}" class="${t==="items"&&r.received?"recv":""}${SEL[t].has(k)?" picked":""}"><td class="sel"><input type="checkbox" class="rowsel"${SEL[t].has(k)?" checked":""} aria-label="Select"></td>${vis.map(d=>`<td data-l="${esc(d.l)}" class="${["money","int"].includes(d.ty)||d.num?"num ":""}${d.wide?"wide ":""}${d.cls||""}">${cellHTML(t,d,r,t)}${d.after?d.after(r):""}</td>`).join("")}<td class="op"><button class="ic" data-open="${t}" data-key="${esc(k)}" title="Open full record">⋯</button></td></tr>`;
+}
+function renderTable(t,refilter){
+  indexes();
+  if(refilter||!VIEW[t]){
+    VIEW[t]=sortRows(t,D[t].filter(r=>FL[t](r,S.f[t]))).map(r=>keyOf(t,r));
+    const vs=new Set(VIEW[t]);for(const k of [...SEL[t]])if(!vs.has(k))SEL[t].delete(k);
+  }
+  const rows=VIEW[t].map(k=>get(t,k)).filter(Boolean);VIEW[t]=rows.map(r=>keyOf(t,r));
+  const vis=visDefs(t),cf=capFocus();
+  const allOn=rows.length&&rows.every(r=>SEL[t].has(keyOf(t,r)));
+  $("#h-"+t).innerHTML=`<tr><th class="sel"><input type="checkbox" class="allsel" data-t="${t}"${allOn?" checked":""} aria-label="Select all shown"></th>${vis.map(d=>`<th data-sort="${d.f}" data-t="${t}" class="${d.cls||""}">${esc(d.l)}${S.sort[t].k===d.f?(S.sort[t].d>0?" ▲":" ▼"):""}</th>`).join("")}<th class="op"></th></tr>`;
+  $("#b-"+t).innerHTML=rows.length?rows.map(r=>rowHTML(t,r,vis)).join(""):`<tr><td colspan="${vis.length+2}" class="muted" style="padding:14px">Nothing matches these filters.</td></tr>`;
+  restFocus(cf);
+  const sum=t==="items"?" · "+money(r2(rows.reduce((a,i)=>a+Number(i.est_cost||0),0)))+" est. cost":t==="orders"?" · "+money(r2(rows.reduce((a,o)=>a+Number(o.order_total||0),0)))+" total":" · "+money(r2(rows.reduce((a,l)=>a+Number(l.list_price||0),0)))+" listed";
+  $("#c-"+t).textContent=`${rows.length} of ${D[t].length} ${NAME[t][1]}${sum}`;
+  DIRTY.delete(t);
 }
 function stats(){
-  const tot=O.reduce((a,o)=>a+Number(o.order_total||0),0),bid=O.reduce((a,o)=>a+Number(o.winning_bid||0),0);
-  const rc=I.filter(i=>i.received).length,hi=I.filter(i=>(i.needs_check||"").startsWith("High")).length;
-  $("#stats").innerHTML=[[O.length,"orders"],[I.length,"items"],[money(tot),"order totals"],[money(bid),"winning bids"],[`${rc} / ${I.length}`,"received"],[hi,"items to check (high)"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-}
-function render(){stats();renderItems();renderOrders();renderCats();renderSelling()}
-function cmp(a,b,k,d){const x=a[k]??"",y=b[k]??"";return (typeof x==="number"||k==="est_cost"?(Number(x)-Number(y)):String(x).localeCompare(String(y)))*d}
-function renderItems(){
-  const q=$("#q").value.toLowerCase(),fc=$("#fc").value,ff=$("#ff").value,fr=$("#fr").value,fp=$("#fp").value;
-  let L=I.filter(i=>(!fc||i.category===fc)&&(!ff||(ff==="none"?!i.needs_check:(i.needs_check||"").startsWith(ff)))&&(!fr||(fr==="yes")===!!i.received)&&(!fp||(fp==="none"?!i.plan:i.plan===fp))&&(!q||[i.item,i.lot,i.order_number,i.notes,i.category].join(" ").toLowerCase().includes(q)));
-  L.sort((a,b)=>sortI.k?cmp(a,b,sortI.k,sortI.d):(String(b.live_date).localeCompare(String(a.live_date))||a.id-b.id));
-  $("#ib").innerHTML=L.map(i=>`<tr data-id="${i.id}" class="${i.received?"recv":""}">
-    <td data-l="Received"><input type="checkbox" data-f="received" ${i.received?"checked":""}></td>
-    <td data-l="Item">${esc(i.item)}<div class="muted" style="font-size:12px">${esc(i.unit||"")}</div></td>
-    <td data-l="Category"><select data-f="category">${opts(CATS,i.category)}</select></td>
-    <td data-l="Plan"><select data-f="plan">${opts(PLANS,i.plan,"—")}</select></td>
-    <td data-l="Est. cost" class="num">${money(i.est_cost)}</td>
-    <td data-l="Live date">${esc(i.live_date||"")}</td><td data-l="Lot">${esc(i.lot)}</td>
-    <td data-l="Order #">${esc(i.order_number)}<div class="muted" style="font-size:12px">${esc(i.seller||"")}</div></td>
-    <td data-l="Needs check"><select data-f="needs_check" class="tag ${fcls(i.needs_check)}">${opts(FLAGS,i.needs_check,"—")}</select></td>
-    <td data-l="Notes"><textarea data-f="notes" rows="1">${esc(i.notes)}</textarea></td></tr>`).join("");
-  $("#icount").textContent=`${L.length} of ${I.length} items · ${money(L.reduce((a,i)=>a+Number(i.est_cost||0),0))}`;
-}
-function renderOrders(){
-  const q=$("#oq").value.toLowerCase(),ff=$("#of").value,fs=$("#os").value;
-  let L=O.filter(o=>(!fs||o.seller===fs)&&(!ff||(ff==="none"?!o.needs_check:(o.needs_check||"").startsWith(ff)))&&(!q||[o.item_won,o.lot,o.order_number,o.notes].join(" ").toLowerCase().includes(q)));
-  L.sort((a,b)=>cmp(a,b,sortO.k,sortO.d)||String(b.lot).localeCompare(String(a.lot)));
-  $("#ob").innerHTML=L.map(o=>`<tr data-on="${esc(o.order_number)}">
-    <td data-l="Order date">${esc(o.order_date)}</td><td data-l="Lot">${esc(o.lot)}</td><td data-l="Live date">${esc(o.live_date)}</td>
-    <td data-l="Item won">${esc(o.item_won)}</td><td data-l="Bid" class="num">${money(o.winning_bid)}</td><td data-l="Total" class="num">${money(o.order_total)}</td>
-    <td data-l="Order #">${esc(o.order_number)}</td><td data-l="Seller">${esc(o.seller)}</td><td data-l="Winner check">${esc(o.winner_check)}</td>
-    <td data-l="Needs check"><select data-f="needs_check" class="tag ${fcls(o.needs_check)}">${opts(FLAGS,o.needs_check,"—")}</select></td>
-    <td data-l="Notes"><textarea data-f="notes" rows="1">${esc(o.notes)}</textarea></td></tr>`).join("");
+  const I=D.items,O=D.orders;
+  const tot=O.reduce((a,o)=>a+Number(o.order_total||0),0),rc=I.filter(i=>i.received).length,hi=I.filter(i=>(i.needs_check||"").startsWith("High")).length,np=I.filter(i=>!i.plan).length,mis=O.filter(costMismatch).length;
+  const s=[[O.length,"orders","tab:orders"],[I.length,"items","items:{}"],[money(r2(tot)),"spent (order totals)","tab:orders"],[`${rc} / ${I.length}`,"received – show missing",'items:{"rcv":"no"}'],[hi,"items to check (high)",'items:{"chk":"High"}'],[np,"items with no plan",'items:{"plan":"none"}']];
+  if(mis)s.push([mis,"orders where costs don't add up",'orders:{"mis":"yes"}']);
+  $("#stats").innerHTML=s.map(([b,l,go])=>`<button class="stat" data-go="${esc(go)}"><b>${esc(b)}</b><span>${esc(l)}</span></button>`).join("");
 }
 function renderCats(){
-  const rows=CATS.map(c=>{const L=I.filter(i=>i.category===c),r=L.filter(i=>i.received).length;
-    return [c,L.length,r,L.length-r,money(L.reduce((a,i)=>a+Number(i.est_cost||0),0)),...PLANS.map(p=>L.filter(i=>i.plan===p).length),L.filter(i=>!i.plan).length,L.filter(i=>(i.needs_check||"").startsWith("High")).length,L.filter(i=>(i.needs_check||"").startsWith("Low")).length]});
-  const sum=k=>rows.reduce((a,r)=>a+(typeof r[k]==="number"?r[k]:0),0);
-  const tot=["Total",sum(1),sum(2),sum(3),money(I.reduce((a,i)=>a+Number(i.est_cost||0),0)),...PLANS.map((_,j)=>sum(5+j)),sum(11),sum(12),sum(13)];
-  $("#cb").innerHTML=rows.concat([tot]).map((r,ix)=>`<tr${ix===rows.length?' style="font-weight:600"':""}>${r.map((v,j)=>`<td ${j?'class="num"':""}>${esc(v)}</td>`).join("")}</tr>`).join("");
+  const P=L.plan,cats=[...L.category,...new Set(D.items.map(i=>i.category).filter(c=>c&&!L.category.includes(c)))];
+  $("#h-cats").innerHTML=["Category","Items","Received","Not received","Est. cost",...P,"No plan","High checks","Low checks"].map(h=>`<th>${esc(h)}</th>`).join("");
+  const cell=(n,f)=>`<td class="num">${n?`<button class="lnk" data-go="${esc("items:"+JSON.stringify(f))}">${n}</button>`:'<span class="muted">0</span>'}</td>`;
+  const row=(c,I,f,bold)=>`<tr${bold?' style="font-weight:600"':""}><td>${c?`<button class="lnk" data-go="${esc("items:"+JSON.stringify(f))}">${esc(c)}</button>`:"Total"}</td>${cell(I.length,f)}${cell(I.filter(i=>i.received).length,{...f,rcv:"yes"})}${cell(I.filter(i=>!i.received).length,{...f,rcv:"no"})}<td class="num">${money(r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0)))}</td>${P.map(p=>cell(I.filter(i=>i.plan===p).length,{...f,plan:p})).join("")}${cell(I.filter(i=>!i.plan).length,{...f,plan:"none"})}${cell(I.filter(i=>(i.needs_check||"").startsWith("High")).length,{...f,chk:"High"})}${cell(I.filter(i=>(i.needs_check||"").startsWith("Low")).length,{...f,chk:"Low"})}</tr>`;
+  $("#b-cats").innerHTML=cats.map(c=>row(c,D.items.filter(i=>i.category===c),{cat:c})).join("")+row(null,D.items,{},true);
+  DIRTY.delete("cats");
 }
-const srcItem=l=>l.source_order?I.find(i=>i.order_number===l.source_order&&i.unit===l.source_unit):null;
-const lcost=l=>{if(l.cost!=null)return Number(l.cost);const s=srcItem(l);return s?Number(s.est_cost):null};
-const lfees=l=>[l.ebay_fees,l.ad_fee,l.shipping_label].reduce((a,x)=>a+Number(x||0),0);
-function renderSelling(){
-  const q=$("#sq").value.toLowerCase(),st=$("#sst").value;
-  const act=LS.filter(l=>l.status==="Active"),sold=LS.filter(l=>l.status==="Sold");
-  const earn=sold.reduce((a,l)=>a+Number(l.earnings||0),0),sales=sold.reduce((a,l)=>a+Number(l.sale_price||0),0);
-  const known=sold.filter(l=>lcost(l)!=null),prof=known.reduce((a,l)=>a+Number(l.earnings||0)-lcost(l),0);
-  $("#sstats").innerHTML=[[act.length,"active listings"],[money(act.reduce((a,l)=>a+Number(l.list_price||0),0)),"listed value"],[sold.length,"sold"],[money(sales),"sales"],[money(sold.reduce((a,l)=>a+lfees(l),0)),"fees + labels"],[money(earn),"earnings"],[known.length?money(prof):"—",`profit (${known.length} of ${sold.length} with a cost)`]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-  let L=LS.filter(l=>(!st||l.status===st)&&(!q||[l.title,l.item_id,l.notes,l.sale_order_number].join(" ").toLowerCase().includes(q)));
-  L.sort((a,b)=>cmp(a,b,sortL.k,sortL.d));
-  $("#lb").innerHTML=L.map(l=>{const c=lcost(l),s=srcItem(l),p=(l.status==="Sold"&&c!=null)?Number(l.earnings||0)-c:null;
-    return `<tr data-lid="${esc(l.item_id)}">
-    <td data-l="Status"><select data-f="status">${opts(["Active","Sold","Unsold","Ended"],l.status)}</select></td>
-    <td data-l="Listing"><a href="https://www.ebay.com/itm/${esc(l.item_id)}" target="_blank" rel="noopener">${esc(l.title)}</a><div class="muted" style="font-size:12px">${esc(l.item_id)}${l.best_offer?" · best offer":""}</div></td>
-    <td data-l="Price" class="num">${money(l.list_price)}</td><td data-l="Listed">${esc(l.listed_date||"")}</td>
-    <td data-l="Views · Watch">${l.views??""} · ${l.watchers??""}</td>
-    <td data-l="Sold">${esc(l.sold_date||"")}</td><td data-l="Sale" class="num">${money(l.sale_price)}</td>
-    <td data-l="Fees + label" class="num">${l.status==="Sold"?money(lfees(l)):""}</td><td data-l="Earnings" class="num">${money(l.earnings)}</td>
-    <td data-l="Your cost" class="num">${s&&l.cost==null?money(c)+'<div class="muted" style="font-size:11px">from tracker</div>':`<input type="text" data-f="cost" inputmode="decimal" placeholder="add" value="${l.cost??""}" style="width:70px">`}</td>
-    <td data-l="Profit" class="num" style="color:${p==null?"inherit":p>=0?"var(--ok)":"var(--hi)"}">${p==null?"":money(p)}</td>
-    <td data-l="From your wins">${s?`${esc(s.lot)} · ${esc(s.item)}<div class="muted" style="font-size:11px">${esc(s.order_number)} (${esc(s.unit)})</div>`:'<span class="muted">—</span>'}</td>
-    <td data-l="Notes"><textarea data-f="notes" rows="1">${esc(l.notes)}</textarea></td></tr>`}).join("");
-  const linked=new Set(LS.map(l=>l.source_order+"|"+l.source_unit));
-  const tl=I.filter(i=>i.plan==="Sell"&&!linked.has(i.order_number+"|"+i.unit));
-  $("#tolist").innerHTML=tl.length?"<ul>"+tl.map(i=>`<li>${esc(i.item)} <span class="muted">(${esc(i.lot)} · ${esc(i.live_date||"")} · cost ${money(i.est_cost)})</span></li>`).join("")+"</ul>":"Nothing waiting – every item marked Sell has a listing.";
+function renderSellingExtras(){
+  const Ls=D.listings,act=Ls.filter(l=>l.status==="Active"),sold=Ls.filter(l=>l.status==="Sold");
+  const known=sold.filter(l=>profit(l)!=null),prof=known.reduce((a,l)=>a+profit(l),0);
+  $("#sstats").innerHTML=[[act.length,"active listings",'listings:{"status":"Active"}'],[money(r2(act.reduce((a,l)=>a+Number(l.list_price||0),0))),"listed value",'listings:{"status":"Active"}'],[sold.length,"sold",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+Number(l.sale_price||0),0))),"sales",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+lfees(l),0))),"fees + labels",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+Number(earn(l)||0),0))),"earnings",'listings:{"status":"Sold"}'],[known.length?money(r2(prof)):"—",`profit (${known.length} of ${sold.length} with a cost)`,'listings:{"status":"Sold"}']].map(([b,l,go])=>`<button class="stat" data-go="${esc(go)}"><b>${esc(b)}</b><span>${esc(l)}</span></button>`).join("");
+  const tl=D.items.filter(i=>i.plan==="Sell"&&!LBI.has(String(i.id)));
+  $("#tolist").innerHTML=tl.length?"<ul>"+tl.map(i=>`<li><button class="lnk" data-open="items" data-key="${i.id}">${esc(i.item)}</button> <span class="muted">(${esc(i.lot||"")} · ${esc(ord(i)?.live_date||"")} · cost ${money(i.est_cost)})</span> <button class="btn" style="padding:2px 8px;font-size:12.5px" data-act="newListing" data-id="${i.id}">＋ Create listing</button></li>`).join("")+"</ul>":"Nothing waiting – every item marked Sell has a listing.";
 }
-async function save(table,key,val,field,value){
-  const {error}=await sb.from(table).update({[field]:value}).eq(key,val);
-  if(error){toast("Not saved: "+error.message);return false}toast("Saved");return true;
+function rerender(refilter){
+  indexes();stats();
+  for(const t of ["items","orders","listings","cats"])DIRTY.add(t);
+  showTab(S.tab,refilter);
+  renderDrawer();renderBulk();updUndo();
+}
+function showTab(t,refilter){
+  S.tab=t;saveS();
+  $$("nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  for(const x of ["items","orders","cats","listings","import"])$("#t-"+x).classList.toggle("hide",x!==t);
+  if(["items","orders","listings"].includes(t)&&(DIRTY.has(t)||refilter))renderTable(t,refilter);
+  if(t==="listings")renderSellingExtras();
+  if(t==="cats"&&DIRTY.has("cats"))renderCats();
+  renderBulk();
+}
+
+/* ---------- saving (all changes go through here, with undo) ---------- */
+const stamp=r=>({...r,updated_at:new Date().toISOString()});
+async function applyUpdate(t,rows){
+  const key=KEY[t],groups=new Map();
+  for(const x of rows){const s=JSON.stringify(x.patch);if(!groups.has(s))groups.set(s,{patch:x.patch,ks:[]});groups.get(s).ks.push(String(x.k))}
+  const res=await Promise.all([...groups.values()].map(g=>sb.from(t).update(stamp(g.patch)).in(key,g.ks)));
+  const err=res.find(r=>r.error)?.error;if(err)throw err;
+  for(const x of rows){
+    const r=get(t,x.k);if(!r)continue;
+    if(key in x.patch&&String(x.patch[key])!==String(x.k)){
+      const nk=String(x.patch[key]);
+      if(t==="orders")for(const i of D.items)if(i.order_number===x.k)i.order_number=nk;
+      if(VIEW[t])VIEW[t]=VIEW[t].map(k=>k===String(x.k)?nk:k);
+      if(SEL[t].delete(String(x.k)))SEL[t].add(nk);
+      if(DRAWER&&DRAWER.t===t&&DRAWER.k===String(x.k))DRAWER.k=nk;
+    }
+    Object.assign(r,x.patch);
+  }
+  indexes();
+}
+async function rawInsert(t,recs){
+  if(!recs.length)return [];
+  const {data,error}=await sb.from(t).insert(recs.map(stamp)).select();if(error)throw error;
+  D[t].push(...data);indexes();
+  if(VIEW[t])VIEW[t]=[...data.map(r=>keyOf(t,r)),...VIEW[t]];
+  return data;
+}
+async function rawDelete(t,ks){
+  if(!ks.length)return;ks=ks.map(String);
+  const {error}=await sb.from(t).delete().in(KEY[t],ks);if(error)throw error;
+  const set=new Set(ks);
+  let gone=t==="items"?set:new Set();
+  if(t==="orders"){for(const i of D.items)if(set.has(i.order_number))gone.add(String(i.id));D.items=D.items.filter(i=>!set.has(i.order_number))}
+  D[t]=D[t].filter(r=>!set.has(keyOf(t,r)));
+  for(const l of D.listings)if(l.source_item_id!=null&&gone.has(String(l.source_item_id)))l.source_item_id=null;
+  for(const k of ks)SEL[t].delete(k);
+  if(DRAWER&&((DRAWER.t===t&&set.has(DRAWER.k))||(DRAWER.t==="items"&&gone.has(DRAWER.k))))closeDrawer();
+  indexes();
+}
+async function upd(ops,t,changes){
+  changes=changes.filter(c=>{const r=get(t,c.k);return r&&Object.keys(c.patch).some(f=>!same(r[f],c.patch[f]))});
+  if(!changes.length)return;
+  const rows=changes.map(c=>{const r=get(t,c.k),before={};for(const f in c.patch)before[f]=r[f]??null;return {k:String(c.k),before,after:{...c.patch}}});
+  await applyUpdate(t,rows.map(x=>({k:x.k,patch:x.after})));
+  ops.push({kind:"update",t,rows});
+}
+async function ins(ops,t,recs){const data=await rawInsert(t,recs);ops.push({kind:"insert",t,ks:data.map(r=>keyOf(t,r))});return data}
+async function del(ops,t,ks){
+  ks=ks.map(String);const set=new Set(ks);
+  const recs=D[t].filter(r=>set.has(keyOf(t,r))).map(r=>({...r}));
+  const items=t==="orders"?D.items.filter(i=>set.has(i.order_number)).map(i=>({...i})):[];
+  const goneIds=new Set(t==="items"?ks:items.map(i=>String(i.id)));
+  const links=D.listings.filter(l=>l.source_item_id!=null&&goneIds.has(String(l.source_item_id))).map(l=>({lid:l.item_id,id:l.source_item_id}));
+  await rawDelete(t,ks);
+  ops.push({kind:"delete",t,recs,items,links});
+}
+const same=(a,b)=>(a==null||a==="")&&(b==null||b==="")?true:typeof a==="number"||typeof b==="number"?Number(a)===Number(b):String(a)===String(b);
+async function revert(op){
+  if(op.kind==="update"){const key=KEY[op.t];await applyUpdate(op.t,op.rows.map(x=>({k:(key in x.after)?String(x.after[key]):x.k,patch:x.before})))}
+  else if(op.kind==="insert")await rawDelete(op.t,op.ks);
+  else if(op.kind==="delete"){
+    const strip=r=>{const c={...r};delete c.updated_at;return c};
+    await rawInsert(op.t,op.recs.map(strip));if(op.items.length)await rawInsert("items",op.items.map(strip));
+    for(const lk of op.links)await applyUpdate("listings",[{k:lk.lid,patch:{source_item_id:lk.id}}]);
+  }
+  else if(op.kind==="lists")await saveLists(op.before);
+}
+let busySaving=0;
+async function run(label,fn,extraActs){
+  const ops=[];busySaving++;
+  try{await fn(ops)}
+  catch(e){busySaving--;toast("Not saved: "+(e.message||e));if(ops.length)UNDO.push({label:label+" (partly)",ops});await load();return false}
+  busySaving--;
+  if(ops.length){UNDO.push({label,ops});if(UNDO.length>150)UNDO.shift()}
+  rerender();
+  if(ops.length)toast(label,[{label:"Undo",fn:undo},...(extraActs||[])]);
+  return true;
+}
+async function undo(){
+  const u=UNDO.pop();updUndo();if(!u){toast("Nothing to undo");return}
+  try{for(const op of [...u.ops].reverse())await revert(op);toast("Undone: "+u.label)}
+  catch(e){toast("Undo failed: "+(e.message||e));await load();return}
+  rerender();
+}
+function updUndo(){const b=$("#undo");b.disabled=!UNDO.length;b.textContent=UNDO.length?`↶ Undo (${UNDO.length})`:"↶ Undo";b.title=UNDO.length?"Undo: "+UNDO[UNDO.length-1].label+" (Ctrl/Cmd+Z)":"Nothing to undo"}
+
+/* ---------- cost helpers ---------- */
+function unitChanges(on){
+  indexes();const I=itemsOf(on),n=I.length;
+  return I.map((i,k)=>({i,u:`${k+1} of ${n}`})).filter(({i,u})=>(i.unit==null||unitNo(i.unit)!=null)&&i.unit!==u).map(({i,u})=>({k:i.id,patch:{unit:u}}));
+}
+function splitChanges(on){
+  indexes();const o=OM.get(on),I=itemsOf(on),n=I.length;if(!o||!n||o.order_total==null)return [];
+  const tot=Number(o.order_total),each=r2(tot/n);
+  return I.map((i,k)=>({k:i.id,patch:{est_cost:k<n-1?each:r2(tot-each*(n-1))}}));
+}
+const resplit=on=>run("Cost split evenly across "+itemsOf(on).length+" items",async ops=>{await upd(ops,"items",splitChanges(on))});
+
+/* ---------- inline editing ---------- */
+function readVal(el){
+  if(el.type==="checkbox")return el.checked;
+  if(el.dataset.ty==="id")return el.value===""?null:Number(el.value);
+  if(el.dataset.ty==="num"){const s=el.value.replace(/[$,\s]/g,"");if(s==="")return null;const n=Number(s);return isNaN(n)?undefined:n}
+  const v=el.value.trim();return v===""?null:v;
+}
+async function newListValue(listKey){
+  const name=await askText("New "+LIST_NAMES[listKey].replace(/s$/,"").toLowerCase(),"Name");
+  if(!name)return null;
+  if(!L[listKey].includes(name)){const before=JSON.parse(JSON.stringify(L));L[listKey].push(name);try{await saveLists(L);UNDO.push({label:"List changed",ops:[{kind:"lists",before}]})}catch(e){toast("Couldn't save list: "+e.message)}buildFilters()}
+  return name;
 }
 document.addEventListener("change",async e=>{
-  const el=e.target,f=el.dataset.f;if(!f)return;
-  const tr=el.closest("tr");let v=el.type==="checkbox"?el.checked:(el.value||null);
-  if(tr.dataset.id){const it=I.find(i=>i.id==tr.dataset.id);if(await save("items","id",it.id,f,v)){it[f]=v;stats();renderCats();if(f==="received")tr.classList.toggle("recv",v);if(f==="needs_check")el.className="tag "+fcls(v)}}
-  else if(tr.dataset.lid){const l=LS.find(x=>x.item_id===tr.dataset.lid);if(f==="cost")v=v===null?null:Number(String(v).replace(/[$,]/g,""));if(await save("listings","item_id",l.item_id,f,v)){l[f]=v;renderSelling()}}
-  else if(tr.dataset.on){const o=OM[tr.dataset.on];if(await save("orders","order_number",o.order_number,f,v)){o[f]=v;if(f==="needs_check")el.className="tag "+fcls(v)}}
+  const el=e.target;
+  if(el.classList.contains("rowsel"))return;
+  if(el.classList.contains("allsel")){const t=el.dataset.t;VIEW[t].forEach(k=>el.checked?SEL[t].add(k):SEL[t].delete(k));renderTable(t);renderBulk();return}
+  if(el.dataset.ff){if(el.type==="search")return;const [t,k]=el.dataset.ff.split("|");S.f[t][k]=el.value||undefined;saveS();renderTable(t,true);buildFilters();renderBulk();return}
+  if(el.dataset.col){const t=el.dataset.t,h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));el.checked?h.delete(el.dataset.col):h.add(el.dataset.col);S.hide[t]=[...h];saveS();renderTable(t);return}
+  const f=el.dataset.f;if(!f)return;
+  const host=el.closest("[data-t][data-k]");if(!host)return;
+  const t=host.dataset.t,k=host.dataset.k,r=get(t,k);if(!r)return;
+  let v=readVal(el);
+  if(v===undefined){toast("That isn't a number");el.value=r[f]==null?"":r[f];return}
+  if(el.tagName==="SELECT"&&v==="__new__"){
+    const d=defOf(t,f);v=await newListValue(d.list);
+    if(!v){el.value=r[f]??"";return}
+  }
+  if(f===KEY[t]){
+    if(v==null){toast("This can't be blank");el.value=r[f];return}
+    if(get(t,v)&&String(v)!==k){toast("That number is already used");el.value=r[f];return}
+  }
+  if(same(r[f],v))return;
+  const d=defOf(t,f),label=`${d?.l||f} changed`+(t==="items"?` – ${trunc(r.item,40)}`:t==="orders"?` – ${r.lot||r.order_number}`:` – ${trunc(r.title,40)}`);
+  const extra=[];
+  await run(label,async ops=>{
+    await upd(ops,t,[{k,patch:{[f]:v}}]);
+    if(t==="listings"&&f==="status"&&v==="Sold"&&!r.sold_date)await upd(ops,t,[{k:r.item_id,patch:{sold_date:today()}}]);
+    if(t==="listings"&&f==="status"&&v==="Active"&&!r.listed_date)await upd(ops,t,[{k:r.item_id,patch:{listed_date:today()}}]);
+  },t==="orders"&&f==="order_total"&&itemsOf(r.order_number).length?[{label:"Re-split item costs",fn:()=>resplit(r.order_number)}]:extra);
 });
-["#q","#fc","#ff","#fr","#fp"].forEach(s=>$(s).addEventListener("input",renderItems));
-["#oq","#of","#os"].forEach(s=>$(s).addEventListener("input",renderOrders));
-["#sq","#sst"].forEach(s=>$(s).addEventListener("input",renderSelling));
-document.querySelectorAll("th[data-l2]").forEach(th=>th.onclick=()=>{const k=th.dataset.l2;sortL={k,d:sortL.k===k?-sortL.d:1};renderSelling()});
-document.querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>{const k=th.dataset.s;sortI={k,d:sortI.k===k?-sortI.d:1};renderItems()});
-document.querySelectorAll("th[data-o]").forEach(th=>th.onclick=()=>{const k=th.dataset.o;sortO={k,d:sortO.k===k?-sortO.d:1};renderOrders()});
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));["items","orders","cats","selling","add"].forEach(t=>$("#t-"+t).classList.toggle("hide",t!==b.dataset.t))});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.dataset.ff&&el.type==="search"){const [t,k]=el.dataset.ff.split("|");S.f[t][k]=el.value||undefined;saveS();$(`#fb-${t} [data-act="clearF"]`).classList.toggle("hide",!Object.values(S.f[t]).some(Boolean));clearTimeout(el._h);el._h=setTimeout(()=>{renderTable(t,true);renderBulk()},180)}
+});
+document.addEventListener("keydown",e=>{
+  const el=e.target;
+  if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!["INPUT","TEXTAREA","SELECT"].includes(el.tagName)&&$("#mw").classList.contains("hide")){e.preventDefault();undo();return}
+  if(e.key==="Escape"){
+    if(el.dataset&&el.dataset.f){const h=el.closest("[data-t][data-k]"),r=h&&get(h.dataset.t,h.dataset.k);if(r&&el.type!=="checkbox"&&el.tagName!=="SELECT"){const d=defOf(h.dataset.t,el.dataset.f);el.value=r[el.dataset.f]==null?"":d?.ty==="money"?Number(r[el.dataset.f]).toFixed(2):r[el.dataset.f]}el.blur();return}
+    if(!$("#pop").classList.contains("hide")){hidePop();return}
+    if(DRAWER&&$("#mw").classList.contains("hide")){closeDrawer();return}
+  }
+  if(e.key==="Enter"&&el.dataset&&el.dataset.f&&!e.shiftKey&&(el.tagName==="INPUT"&&el.type!=="checkbox"||el.tagName==="TEXTAREA")){
+    const tr=el.closest("tr");
+    if(!tr){if(el.tagName==="INPUT"){e.preventDefault();el.blur()}return}
+    e.preventDefault();
+    let nx=tr.nextElementSibling;while(nx&&!nx.querySelector(`[data-f="${el.dataset.f}"]`))nx=nx.nextElementSibling;
+    const target=nx&&nx.querySelector(`[data-f="${el.dataset.f}"]`);
+    if(target){target.focus();target.select?.()}else el.blur();
+  }
+});
+
+/* ---------- selection & bulk ---------- */
+document.addEventListener("click",e=>{
+  const cb=e.target.closest(".rowsel");if(!cb)return;
+  const tr=cb.closest("tr"),t=tr.dataset.t,k=tr.dataset.k,idx=VIEW[t].indexOf(k);
+  if(e.shiftKey&&lastPick[t]!=null){const [a,b]=[Math.min(idx,lastPick[t]),Math.max(idx,lastPick[t])];for(let j=a;j<=b;j++)cb.checked?SEL[t].add(VIEW[t][j]):SEL[t].delete(VIEW[t][j]);renderTable(t)}
+  else{cb.checked?SEL[t].add(k):SEL[t].delete(k);tr.classList.toggle("picked",cb.checked)}
+  lastPick[t]=idx;renderBulk();
+});
+function renderBulk(){
+  const t=S.tab,b=$("#bulk");
+  if(!SEL[t]||!SEL[t].size){b.classList.add("hide");document.body.classList.remove("hasbulk");return}
+  const n=SEL[t].size,s=(f,label,list,blank)=>`<select data-bulk="${f}"><option value="">${label}</option>${blank?`<option value="__clear__">${blank}</option>`:""}${list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`;
+  let h=`<b>${n} selected</b>`;
+  if(t==="items")h+=`<button class="btn" data-bact="rcv1">✓ Received</button><button class="btn" data-bact="rcv0">Not received</button>`+s("category","Category…",L.category)+s("plan","Plan…",L.plan,"No plan")+s("needs_check","Needs check…",L.needs_check,"Clear check")+`<button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
+  if(t==="orders")h+=s("needs_check","Needs check…",L.needs_check,"Clear check")+s("winner_check","Winner check…",L.winner_check,"Clear")+`<button class="btn" data-bact="rcv1">✓ All items received</button><button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
+  if(t==="listings")h+=s("status","Status…",L.status)+`<button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
+  h+=`<button class="btn" data-bact="none">✕</button>`;
+  b.innerHTML=h;b.classList.remove("hide");document.body.classList.add("hasbulk");
+}
+$("#bulk").addEventListener("change",async e=>{
+  const s=e.target.closest("[data-bulk]");if(!s||!s.value)return;
+  const t=S.tab,f=s.dataset.bulk,v=s.value==="__clear__"?null:s.value,ks=[...SEL[t]];
+  await run(`${f.replace("_"," ")} set on ${ks.length} ${NAME[t][ks.length===1?0:1]}`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{[f]:v}})))});
+});
+$("#bulk").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-bact]");if(!b)return;
+  const t=S.tab,ks=[...SEL[t]],a=b.dataset.bact,nm=NAME[t][ks.length===1?0:1];
+  if(a==="none"){SEL[t].clear();renderTable(t);renderBulk();return}
+  if(a==="rcv1"||a==="rcv0"){
+    const iks=t==="orders"?ks.flatMap(on=>itemsOf(on).map(i=>String(i.id))):ks;
+    await run(`${iks.length} items marked ${a==="rcv1"?"received":"not received"}`,async ops=>{await upd(ops,"items",iks.map(k=>({k,patch:{received:a==="rcv1"}})))});return}
+  if(a==="note"){const txt=await askText(`Add a note to ${ks.length} ${nm}`,"Note (added to the end of each one's notes)");if(!txt)return;
+    await run(`Note added to ${ks.length} ${nm}`,async ops=>{await upd(ops,t,ks.map(k=>{const r=get(t,k);return {k,patch:{notes:r.notes?r.notes+"; "+txt:txt}}}))});return}
+  if(a==="del"){
+    const extra=t==="orders"?` and their ${ks.reduce((a,on)=>a+itemsOf(on).length,0)} items`:"";
+    if(!await confirmBox(`Delete ${ks.length} ${nm}${extra}? You can undo this right after.`))return;
+    const ons=t==="items"?[...new Set(ks.map(k=>get("items",k)?.order_number))]:[];
+    await run(`${ks.length} ${nm} deleted`,async ops=>{await del(ops,t,ks);for(const on of ons)if(OM.get(on))await upd(ops,"items",unitChanges(on))});
+  }
+});
+
+/* ---------- drawer (full record) ---------- */
+function openDrawer(t,k){DRAWER={t,k:String(k)};hidePop();renderDrawer();$("#dr").classList.add("open");$("#dr").scrollTop=0}
+function closeDrawer(){DRAWER=null;$("#dr").classList.remove("open")}
+function fieldHTML(t,d,r){
+  if(d.ty==="check")return `<label class="fld chk">${cellHTML(t,d,r,"dr")} ${esc(d.l)}</label>`;
+  const ro=d.ty==="ro"&&d.f!=="source_item_id";
+  return `<label class="fld${d.wide||d.ty==="itemref"?" wide":""}">${esc(d.l)}${ro?`<div class="ro">${d.html?d.html(r):esc((d.v?d.v(r):r[d.f])??"")||'<span class="muted">—</span>'}</div>`:cellHTML(t,d,r,"dr")}${d.after?d.after(r):""}</label>`;
+}
+function renderDrawer(){
+  if(!DRAWER)return;
+  const {t,k}=DRAWER,r=get(t,k);if(!r){closeDrawer();return}
+  const cf=capFocus();indexes();
+  let title,body="",acts="";
+  const form=defs=>`<div class="form" data-t="${t}" data-k="${esc(k)}">${defs.map(d=>fieldHTML(t,d,r)).join("")}</div>`;
+  if(t==="items"){
+    const o=ord(r),sib=itemsOf(r.order_number),lst=LBI.get(String(r.id));
+    title=r.item||"Item";
+    body=form(DEFS.items.filter(d=>!["order_number","seller","live_date","listing"].includes(d.f)));
+    body+=`<div class="sec"><h3><span>Order ${esc(o?.lot||"")} · ${esc(o?.live_date||"")}</span><button class="btn" data-open="orders" data-key="${esc(r.order_number)}">Open order</button></h3>
+      <div class="muted" style="font-size:13px">${esc(o?.seller||"")} · ${esc(r.order_number)} · total ${money(o?.order_total)} (bid ${money(o?.winning_bid)})</div>
+      <div style="font-size:13px;margin-top:4px">${esc(o?.item_won||"")}</div>
+      ${sib.length>1?`<div style="margin-top:8px;font-size:13px">Items in this order:<ul style="margin:4px 0;padding-left:18px">${sib.map(i=>`<li>${String(i.id)===k?"<b>":""}<button class="lnk" data-open="items" data-key="${i.id}">${esc(trunc(i.item,70))}</button>${String(i.id)===k?"</b>":""} <span class="muted">${esc(i.unit||"")} · ${money(i.est_cost)}</span></li>`).join("")}</ul></div>`:""}
+      <label class="fld" style="margin-top:8px">Move this item to another order<select data-act-sel="move">${D.orders.slice().sort((a,b)=>String(b.live_date||"").localeCompare(String(a.live_date||""))).map(x=>`<option value="${esc(x.order_number)}"${x.order_number===r.order_number?" selected":""}>${esc(x.live_date||"")} ${esc(x.lot||"")} – ${esc(trunc(x.item_won,50))} (${esc(x.order_number)})</option>`).join("")}</select></label></div>`;
+    body+=`<div class="sec"><h3><span>Selling</span></h3>${lst?`<button class="lnk" data-open="listings" data-key="${esc(lst.item_id)}">${esc(lst.status)}: ${esc(trunc(lst.title,70))}</button> <span class="muted">${money(lst.list_price)}</span>`:`<button class="btn" data-act="newListing" data-id="${r.id}">＋ Create a listing for this item</button>`}</div>`;
+    acts=`<button class="btn" data-act="split" data-id="${r.id}">Split into separate items…</button><button class="btn" data-act="dup" data-id="${r.id}">Duplicate</button><button class="btn danger" data-act="delOne" data-t="items" data-k="${r.id}">Delete item</button>`;
+  }else if(t==="orders"){
+    const I=itemsOf(r.order_number),s=r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0)),bad=costMismatch(r);
+    title=`Order ${r.lot||""} · ${r.live_date||""}`;
+    body=form(DEFS.orders.filter(d=>d.f!=="n_items"));
+    body+=`<div class="sec"><h3><span>Items (${I.length})</span><button class="btn" data-act="addItem" data-on="${esc(r.order_number)}">＋ Add item</button><button class="btn" data-act="resplit" data-on="${esc(r.order_number)}" title="Order total ÷ number of items">Split cost evenly</button></h3>
+      <div class="${bad?"warn":"muted"}" style="font-size:13px;margin-bottom:6px">Item costs add up to ${money(s)} · order total ${money(r.order_total)}${bad?" – they don't match":" ✓"}</div>
+      <div class="tw"><table class="mini"><thead><tr><th>Rcvd</th><th>Item</th><th>Category</th><th>Plan</th><th>Cost</th><th></th></tr></thead><tbody>${I.map(i=>`<tr data-t="items" data-k="${i.id}"${i.received?' class="recv"':""}><td>${cellHTML("items",defOf("items","received"),i,"dr")}</td><td class="w-item">${cellHTML("items",defOf("items","item"),i,"dr")}<div class="sub">${esc(i.unit||"")}</div></td><td class="w-cat">${cellHTML("items",defOf("items","category"),i,"dr")}</td><td class="w-plan">${cellHTML("items",defOf("items","plan"),i,"dr")}</td><td class="num" style="width:84px">${cellHTML("items",defOf("items","est_cost"),i,"dr")}</td><td><button class="ic" data-open="items" data-key="${i.id}" title="Open item">⋯</button></td></tr>`).join("")||`<tr><td colspan="6" class="muted">No items yet.</td></tr>`}</tbody></table></div></div>`;
+    acts=`<button class="btn" data-act="rcvOrder" data-on="${esc(r.order_number)}">✓ Mark all items received</button><button class="btn danger" data-act="delOne" data-t="orders" data-k="${esc(r.order_number)}">Delete order + items</button>`;
+  }else{
+    title=r.title||"Listing";
+    body=form(DEFS.listings);
+    const c=calcEarn(r);
+    if(c!=null&&r.earnings!=null&&Math.abs(c-Number(r.earnings))>0.009)body+=`<p class="muted" style="font-size:13px">Calculated earnings would be ${money(c)}. <button class="lnk" data-act="useEarn" data-k="${esc(r.item_id)}">Use calculated</button></p>`;
+    acts=`<button class="btn danger" data-act="delOne" data-t="listings" data-k="${esc(r.item_id)}">Delete listing</button>`;
+  }
+  $("#dr").innerHTML=`<div class="dh"><h2>${esc(trunc(title,120))}</h2><button class="btn" data-act="undo" title="Undo last change"${UNDO.length?"":" disabled"}>↶ Undo</button><button class="ic" data-act="closeDr" title="Close (Esc)">✕</button></div>${body}<div class="acts">${acts}</div>`;
+  restFocus(cf);
+}
+
+/* ---------- modals ---------- */
+function modal(title,html,{ok="Save",danger=false,read,validate}={}){
+  return new Promise(res=>{
+    const w=$("#mw");
+    w.innerHTML=`<div class="m" role="dialog" aria-modal="true"><h2>${esc(title)}</h2><div class="mb">${html}</div><div class="merr"></div><div class="acts" style="justify-content:flex-end"><button class="btn" data-m="0">Cancel</button><button class="btn ${danger?"danger":"pri"}" data-m="1">${esc(ok)}</button></div></div>`;
+    w.classList.remove("hide");
+    const collect=()=>{const o={};w.querySelectorAll("[name]").forEach(x=>o[x.name]=x.type==="checkbox"?x.checked:x.value.trim());return o};
+    const done=v=>{document.removeEventListener("keydown",kh,true);w.classList.add("hide");w.innerHTML="";res(v)};
+    const okf=()=>{const v=read?read(w):collect();const err=validate&&validate(v);if(err){w.querySelector(".merr").textContent=err;return}done(v)};
+    w.onclick=e=>{const b=e.target.closest("[data-m]");if(b)b.dataset.m==="1"?okf():done(null);else if(e.target===w)done(null)};
+    const kh=e=>{if(e.key==="Escape"){e.stopPropagation();e.preventDefault();done(null)}else if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="checkbox"){e.preventDefault();okf()}};
+    document.addEventListener("keydown",kh,true);
+    setTimeout(()=>w.querySelector("input:not([type=checkbox]),textarea,select")?.focus(),30);
+  });
+}
+const confirmBox=msg=>modal("Are you sure?",`<p>${esc(msg)}</p>`,{ok:"Delete",danger:true}).then(v=>!!v);
+const askText=(title,label,def="")=>modal(title,`<label class="fld">${esc(label)}<input type="text" name="v" value="${esc(def)}"></label>`,{ok:"OK"}).then(v=>v&&v.v?v.v:null);
+const orderOptions=sel=>D.orders.slice().sort((a,b)=>String(b.live_date||"").localeCompare(String(a.live_date||""))||String(b.lot).localeCompare(String(a.lot))).map(o=>`<option value="${esc(o.order_number)}"${o.order_number===sel?" selected":""}>${esc(o.live_date||"")} ${esc(o.lot||"")} – ${esc(trunc(o.item_won,50))} (${esc(o.order_number)})</option>`).join("");
+const fsel=(name,list,v,blank)=>`<select name="${name}">${blank!=null?`<option value="">${esc(blank)}</option>`:""}${list.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
+
+async function newOrder(){
+  const v=await modal("Add an order",`<div class="form">
+    <label class="fld">Order number *<input type="text" name="order_number" placeholder="12-34567-89012"></label>
+    <label class="fld">Lot #<input type="text" name="lot" placeholder="#123"></label>
+    <label class="fld">Order date<input type="date" name="order_date" value="${today()}"></label>
+    <label class="fld">Live date<input type="date" name="live_date" value="${today()}"></label>
+    <label class="fld">Seller<input type="text" name="seller" list="dl-sellers"></label>
+    <label class="fld">Winner check${fsel("winner_check",L.winner_check,L.winner_check[0],"—")}</label>
+    <label class="fld">Winning bid<input type="text" inputmode="decimal" name="winning_bid"></label>
+    <label class="fld">Order total (bid + shipping + tax)<input type="text" inputmode="decimal" name="order_total"></label>
+    <label class="fld wide">Item won (from video)<input type="text" name="item_won"></label>
+    <label class="fld wide">Items – one per line (the total is split evenly)<textarea name="lines" rows="3"></textarea></label>
+    <label class="fld">Category for these items${fsel("category",L.category,"Unidentified")}</label>
+    <label class="fld">Plan${fsel("plan",L.plan,"","—")}</label>
+    <label class="fld">Needs check${fsel("needs_check",L.needs_check,"","None")}</label>
+    <label class="fld">Notes<input type="text" name="notes"></label></div>`,{ok:"Add order",validate:v=>!v.order_number?"Order number is needed.":OM.get(v.order_number)?"That order is already in the tracker.":isNaN(Number((v.order_total||"0").replace(/[$,]/g,"")))?"Order total isn't a number.":null});
+  if(!v)return;
+  const num=s=>s===""?null:Number(s.replace(/[$,]/g,""));
+  const lines=v.lines.split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length)lines.push(v.item_won||"Item");
+  const tot=num(v.order_total),n=lines.length,each=tot==null?null:r2(tot/n);
+  const o={order_number:v.order_number,lot:v.lot||null,order_date:v.order_date||null,live_date:v.live_date||null,seller:v.seller||null,winning_bid:num(v.winning_bid),order_total:tot,item_won:v.item_won||lines.join("; "),winner_check:v.winner_check||null,needs_check:v.needs_check||null,notes:v.notes||null};
+  const items=lines.map((t,k)=>({order_number:o.order_number,lot:o.lot,unit:`${k+1} of ${n}`,item:t,category:v.category,plan:v.plan||null,est_cost:each==null?null:k<n-1?each:r2(tot-each*(n-1)),needs_check:o.needs_check}));
+  if(await run("Order added",async ops=>{await ins(ops,"orders",[o]);await ins(ops,"items",items)}))openDrawer("orders",o.order_number);
+}
+async function addItem(on){
+  const v=await modal("Add an item",`<div class="form">
+    <label class="fld wide">Order<select name="order_number">${orderOptions(on)}</select></label>
+    <label class="fld wide">Item *<input type="text" name="item"></label>
+    <label class="fld">Category${fsel("category",L.category,"Unidentified")}</label>
+    <label class="fld">Plan${fsel("plan",L.plan,"","—")}</label>
+    <label class="fld chk wide"><input type="checkbox" name="resplit" checked> Split the order total evenly across all its items</label>
+    <label class="fld">…or set this item's cost<input type="text" inputmode="decimal" name="est_cost" placeholder="leave blank to split"></label>
+    <label class="fld">Notes<input type="text" name="notes"></label></div>`,{ok:"Add item",validate:v=>!v.item?"Give the item a name.":null});
+  if(!v)return;
+  const o=OM.get(v.order_number),cost=v.est_cost===""?null:Number(v.est_cost.replace(/[$,]/g,""));
+  await run("Item added",async ops=>{
+    const [it]=await ins(ops,"items",[{order_number:v.order_number,lot:o?.lot||null,item:v.item,category:v.category,plan:v.plan||null,est_cost:cost,notes:v.notes||null}]);
+    await upd(ops,"items",unitChanges(v.order_number));
+    if(v.resplit&&cost==null)await upd(ops,"items",splitChanges(v.order_number));
+    DRAWER&&DRAWER.t==="orders"||openDrawer("items",it.id);
+  });
+}
+async function splitItem(id){
+  const r=get("items",id);if(!r)return;
+  const m=/^Multipack:\s*(.+)$/i.exec(r.item||"");
+  const pre=m?m[1].split(/,\s*(?![^()]*\))/).map(s=>s.trim()).filter(Boolean).join("\n"):r.item;
+  const mp=(r.needs_check||"").includes("multipack");
+  const v=await modal("Split into separate items",`<p class="muted">One item per line. The first line replaces this item; each other line becomes a new item in the same order (same category, plan and notes).</p>
+    <label class="fld wide">Items<textarea name="lines" rows="6">${esc(pre)}</textarea></label>
+    <label class="fld chk"><input type="checkbox" name="resplit" checked> Split the order total evenly across all its items</label>
+    ${mp?`<label class="fld chk"><input type="checkbox" name="clear" checked> Clear the "multipack" check flag</label>`:""}`,{ok:"Split",validate:v=>v.lines.split("\n").filter(s=>s.trim()).length<1?"Add at least one line.":null});
+  if(!v)return;
+  const lines=v.lines.split("\n").map(s=>s.trim()).filter(Boolean),flag=mp&&v.clear?null:r.needs_check;
+  await run(`Split into ${lines.length} items`,async ops=>{
+    await upd(ops,"items",[{k:id,patch:{item:lines[0],needs_check:flag}}]);
+    await ins(ops,"items",lines.slice(1).map(t=>({order_number:r.order_number,lot:r.lot,item:t,category:r.category,plan:r.plan,received:r.received,needs_check:flag,notes:r.notes,est_cost:r.est_cost})));
+    await upd(ops,"items",unitChanges(r.order_number));
+    if(v.resplit)await upd(ops,"items",splitChanges(r.order_number));
+  });
+}
+async function newListing(itemId){
+  const it=itemId!=null?get("items",itemId):null;
+  const I=D.items.slice().sort((a,b)=>String(ord(b)?.live_date||"").localeCompare(String(ord(a)?.live_date||""))||a.id-b.id);
+  const v=await modal("New listing",`<div class="form">
+    <label class="fld wide">Title *<input type="text" name="title" value="${esc(it?.item||"")}"></label>
+    <label class="fld">eBay item # <input type="text" name="item_id" placeholder="blank = draft"></label>
+    <label class="fld">Status${fsel("status",L.status,"Active")}</label>
+    <label class="fld">Price<input type="text" inputmode="decimal" name="list_price"></label>
+    <label class="fld">Listed date<input type="date" name="listed_date" value="${today()}"></label>
+    <label class="fld chk"><input type="checkbox" name="best_offer"> Best offer on</label>
+    <label class="fld wide">From your wins<select name="src"><option value="">— not linked —</option>${I.map(i=>`<option value="${i.id}"${it&&i.id===it.id?" selected":""}>${esc(itemLabel(i))}${i.est_cost!=null?" – "+money(i.est_cost):""}</option>`).join("")}</select></label>
+    <label class="fld wide">Notes<input type="text" name="notes"></label></div>`,{ok:"Add listing",validate:v=>!v.title?"Give it a title.":v.item_id&&get("listings",v.item_id)?"That eBay item # is already in the tracker.":null});
+  if(!v)return;
+  const id=v.item_id||"draft-"+Date.now(),src=v.src?Number(v.src):null;
+  const rec={item_id:id,title:v.title,status:v.item_id?v.status:(v.status==="Active"?"Draft":v.status),list_price:v.list_price?Number(v.list_price.replace(/[$,]/g,"")):null,listed_date:v.listed_date||null,best_offer:v.best_offer,source_item_id:src,notes:v.notes||null};
+  if(await run("Listing added",async ops=>{await ins(ops,"listings",[rec]);if(src!=null&&get("items",src)?.plan!=="Sell")await upd(ops,"items",[{k:src,patch:{plan:"Sell"}}])})){showTab("listings");openDrawer("listings",id)}
+}
+async function editLists(){
+  const before=JSON.parse(JSON.stringify(L));
+  const sec=k=>`<div data-list="${k}"><h4>${esc(LIST_NAMES[k])}</h4>${L[k].map(x=>`<div class="lrow"><input type="text" data-orig="${esc(x)}" value="${esc(x)}"><button type="button" class="ic" data-rm title="Remove">✕</button></div>`).join("")}<textarea data-add rows="2" placeholder="Add new – one per line" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:6px;padding:5px 7px"></textarea></div>`;
+  const p=modal("Dropdown lists",`<p class="muted">Rename a value to rename it everywhere it's used. Removing a value only takes it off the list – records that use it keep it.</p><div class="lgrid">${Object.keys(L).map(sec).join("")}</div>`,{ok:"Save lists",read:w=>{
+    const out={next:{},renames:[]};
+    w.querySelectorAll("[data-list]").forEach(s=>{const k=s.dataset.list,vals=[];
+      s.querySelectorAll(".lrow input").forEach(i=>{const nv=i.value.trim(),ov=i.dataset.orig;if(nv){vals.push(nv);if(nv!==ov)out.renames.push([k,ov,nv])}});
+      s.querySelector("[data-add]").value.split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!vals.includes(x))vals.push(x)});
+      out.next[k]=[...new Set(vals)]});
+    return out}});
+  $("#mw").addEventListener("click",e=>{if(e.target.closest("[data-rm]"))e.target.closest(".lrow").remove()});
+  const v=await p;if(!v)return;
+  let n=0;
+  await run("Lists updated",async ops=>{
+    await saveLists(v.next);ops.push({kind:"lists",before});
+    for(const [k,ov,nv] of v.renames)for(const [t,f] of LIST_USES[k]){const ch=D[t].filter(r=>r[f]===ov).map(r=>({k:keyOf(t,r),patch:{[f]:nv}}));n+=ch.length;await upd(ops,t,ch)}
+  });
+  buildFilters();if(n)toast(`Lists updated – ${n} records renamed`,[{label:"Undo",fn:undo}]);
+}
+async function saveLists(next){
+  const {error}=await sb.from("settings").upsert({key:"lists",value:next,updated_at:new Date().toISOString()},{onConflict:"key"});if(error)throw error;
+  L=JSON.parse(JSON.stringify(next));for(const k in DEF_LISTS)if(!Array.isArray(L[k]))L[k]=DEF_LISTS[k].slice();
+}
+
+/* ---------- popover (columns) ---------- */
+function showPop(btn,html){const p=$("#pop"),r=btn.getBoundingClientRect();p.innerHTML=html;p.classList.remove("hide");p.style.top=(r.bottom+window.scrollY+4)+"px";p.style.left=Math.max(8,Math.min(r.left+window.scrollX,window.innerWidth-p.offsetWidth-12))+"px"}
+function hidePop(){$("#pop").classList.add("hide")}
+document.addEventListener("click",e=>{if(!$("#pop").classList.contains("hide")&&!e.target.closest("#pop")&&!e.target.closest('[data-act="cols"]'))hidePop()},true);
+
+/* ---------- CSV ---------- */
+function csv(t){
+  const vis=visDefs(t),rows=(VIEW[t]||[]).map(k=>get(t,k)).filter(Boolean);
+  const cell=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  const head=t==="items"?["id",...vis.map(d=>d.l)]:vis.map(d=>d.l);
+  const lines=[head.map(cell).join(",")].concat(rows.map(r=>(t==="items"?[r.id]:[]).concat(vis.map(d=>{let v=d.ty==="itemref"?(srcItem(r)?itemLabel(srcItem(r)):""):d.v?d.v(r):r[d.f];if(typeof v==="boolean")v=v?"yes":"";return v})).map(cell).join(",")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}));a.download=`ebay-tracker-${t}-${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener("click",async e=>{
+  const op=e.target.closest("[data-open]");if(op){e.preventDefault();openDrawer(op.dataset.open,op.dataset.key);return}
+  const go=e.target.closest("[data-go]");if(go){const g=go.dataset.go,i=g.indexOf(":"),kind=g.slice(0,i),arg=g.slice(i+1);
+    if(kind==="tab"){showTab(arg)}else{S.f[kind]=JSON.parse(arg);saveS();buildFilters();showTab(kind,true)}window.scrollTo({top:0});return}
+  const th=e.target.closest("th[data-sort]");if(th){const t=th.dataset.t,k=th.dataset.sort,s=S.sort[t];S.sort[t]={k,d:s.k===k?-s.d:1};saveS();renderTable(t,true);return}
+  const tb=e.target.closest("nav [data-tab]");if(tb){showTab(tb.dataset.tab);return}
+  const a=e.target.closest("[data-act]");if(!a)return;
+  const act=a.dataset.act;
+  if(act==="closeDr")closeDrawer();
+  else if(act==="undo")undo();
+  else if(act==="new"){const t=a.dataset.t;if(t==="orders")newOrder();else if(t==="items")addItem(DRAWER?.t==="orders"?DRAWER.k:undefined);else newListing()}
+  else if(act==="newOrder")newOrder();
+  else if(act==="cols"){const t=a.dataset.t,h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));showPop(a,`<div style="font-size:12px;color:var(--mute);margin-bottom:4px">Show columns</div>`+DEFS[t].filter(d=>d.opt||d.hid||!["item","title"].includes(d.f)).filter(d=>!["item","title"].includes(d.f)).map(d=>`<label><input type="checkbox" data-col="${d.f}" data-t="${t}"${h.has(d.f)?"":" checked"}> ${esc(d.l)}</label>`).join(""))}
+  else if(act==="csv")csv(a.dataset.t);
+  else if(act==="clearF"){S.f[a.dataset.t]={};saveS();buildFilters();renderTable(a.dataset.t,true);renderBulk()}
+  else if(act==="lists")editLists();
+  else if(act==="addItem")addItem(a.dataset.on);
+  else if(act==="resplit")resplit(a.dataset.on);
+  else if(act==="split")splitItem(a.dataset.id);
+  else if(act==="dup"){const r=get("items",a.dataset.id);const c={...r};delete c.id;delete c.updated_at;delete c.created_at;await run("Item duplicated",async ops=>{const [n]=await ins(ops,"items",[c]);await upd(ops,"items",unitChanges(r.order_number));openDrawer("items",n.id)})}
+  else if(act==="delOne"){const t=a.dataset.t,k=a.dataset.k,r=get(t,k);
+    const what=t==="orders"?`order ${r.lot||""} (${k}) and its ${itemsOf(k).length} items`:t==="items"?`"${trunc(r.item,60)}"`:`listing "${trunc(r.title,60)}"`;
+    if(!await confirmBox(`Delete ${what}? You can undo this right after.`))return;
+    await run(`${NAME[t][0][0].toUpperCase()+NAME[t][0].slice(1)} deleted`,async ops=>{await del(ops,t,[k]);if(t==="items"&&OM.get(r.order_number))await upd(ops,"items",unitChanges(r.order_number))},t==="items"&&OM.get(r.order_number)?[{label:"Re-split order cost",fn:()=>resplit(r.order_number)}]:[]);}
+  else if(act==="rcvOrder"){const ks=itemsOf(a.dataset.on).map(i=>String(i.id));await run(`${ks.length} items marked received`,async ops=>{await upd(ops,"items",ks.map(k=>({k,patch:{received:true}})))})}
+  else if(act==="useEarn"){const r=get("listings",a.dataset.k);await run("Earnings set to calculated",async ops=>{await upd(ops,"listings",[{k:r.item_id,patch:{earnings:calcEarn(r)}}])})}
+  else if(act==="newListing")newListing(a.dataset.id!=null?Number(a.dataset.id):null);
+  else if(act==="import")doImport();
+});
+document.addEventListener("change",async e=>{
+  const s=e.target.closest('[data-act-sel="move"]');if(!s||!DRAWER)return;
+  const r=get("items",DRAWER.k),from=r.order_number,to=s.value;if(to===from)return;
+  const o=OM.get(to);
+  await run("Item moved to order "+(o?.lot||to),async ops=>{await upd(ops,"items",[{k:r.id,patch:{order_number:to,lot:o?.lot??r.lot}}]);await upd(ops,"items",unitChanges(from));await upd(ops,"items",unitChanges(to))},[{label:"Re-split both orders",fn:async()=>{await run("Costs re-split",async ops=>{await upd(ops,"items",splitChanges(from));await upd(ops,"items",splitChanges(to))})}}]);
+});
+
+/* ---------- import ---------- */
+async function doImport(){
+  let d;try{d=JSON.parse($("#bulkjson").value)}catch(e){$("#bulkmsg").textContent="That isn't valid JSON: "+e.message;return}
+  const have=new Set(D.orders.map(o=>o.order_number)),no=(d.orders||[]).filter(o=>!have.has(o.order_number)),keep=new Set(no.map(o=>o.order_number));
+  const ni=(d.items||[]).filter(i=>keep.has(i.order_number)),nl=d.listings||[];
+  const ok=await run(`Imported ${no.length} orders, ${ni.length} items`,async ops=>{
+    await ins(ops,"orders",no);await ins(ops,"items",ni);
+    for(const l of nl){if(get("listings",l.item_id)){const p={...l};delete p.item_id;await upd(ops,"listings",[{k:l.item_id,patch:p}])}else await ins(ops,"listings",[l])}
+  });
+  if(ok){$("#bulkmsg").textContent=`Added ${no.length} orders and ${ni.length} items${(d.orders||[]).length-no.length?` (skipped ${(d.orders||[]).length-no.length} already in the tracker)`:""}${nl.length?`; ${nl.length} listings added/updated`:""}.`;$("#bulkjson").value=""}
+}
+
+/* ---------- toast ---------- */
+function toast(msg,acts){
+  const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>`+(acts||[]).map((a,i)=>`<button data-ti="${i}">${esc(a.label)}</button>`).join("");
+  t.style.display="flex";(acts||[]).forEach((a,i)=>t.querySelector(`[data-ti="${i}"]`).onclick=()=>{t.style.display="none";a.fn()});
+  clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",acts&&acts.length?7000:2200);
+}
+
+/* ---------- boot ---------- */
+$("#undo").onclick=undo;
+$("#refresh").onclick=()=>load(true);
 $("#go").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error){$("#lerr").textContent=error.message;return}location.reload()};
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
 $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
-
-async function importData(d){
-  const have=new Set(O.map(o=>o.order_number));
-  const no=(d.orders||[]).filter(o=>!have.has(o.order_number));
-  const keep=new Set(no.map(o=>o.order_number));
-  const ni=(d.items||[]).filter(i=>keep.has(i.order_number));
-  if(no.length){const {error}=await sb.from("orders").insert(no);if(error)throw error}
-  if(ni.length){const {error}=await sb.from("items").insert(ni);if(error)throw error}
-  if((d.listings||[]).length){const {error}=await sb.from("listings").upsert(d.listings.map(l=>({...l,updated_at:new Date().toISOString()})),{onConflict:"item_id"});if(error)throw error}
-  return [no.length,ni.length,(d.orders||[]).length-no.length,(d.listings||[]).length];
-}
-$("#bulkgo").onclick=async()=>{
-  try{const [a,b,s,c]=await importData(JSON.parse($("#bulk").value));$("#bulkmsg").textContent=`Added ${a} orders and ${b} items${s?` (skipped ${s} already in the tracker)`:""}${c?`; updated ${c} listings`:""}.`;$("#bulk").value="";await load()}
-  catch(err){$("#bulkmsg").textContent="Import failed: "+(err.message||err)}
-};
-$("#a_save").onclick=async()=>{
-  const on=$("#a_on").value.trim(),tot=Number($("#a_tot").value||0);
-  const lines=$("#a_items").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  if(!on||!lines.length){toast("Order number and at least one item are needed");return}
-  const n=lines.length,each=Math.round(tot/n*100)/100;
-  const o={order_number:on,lot:$("#a_lot").value.trim(),order_date:$("#a_od").value||null,live_date:$("#a_ld").value||null,seller:$("#a_sel").value.trim(),winning_bid:Number($("#a_bid").value||0),order_total:tot,item_won:$("#a_iw").value.trim()||lines.join("; "),winner_check:"Won (trophy shown)",needs_check:$("#a_nc").value||null,notes:$("#a_notes").value.trim()||null};
-  const items=lines.map((t,k)=>({order_number:on,lot:o.lot,unit:`${k+1} of ${n}`,item:t,category:$("#a_cat").value,est_cost:k<n-1?each:Math.round((tot-each*(n-1))*100)/100,needs_check:o.needs_check}));
-  try{const [a]=await importData({orders:[o],items});toast(a?"Order added":"That order is already in the tracker");if(a){document.querySelectorAll("#t-add input").forEach(x=>x.value="");$("#a_items").value="";await load()}}
-  catch(err){toast("Not saved: "+(err.message||err))}
-};
-boot();
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible"||Date.now()-lastLoad<30000||busySaving)return;
+  const a=document.activeElement;if(!$("#mw").classList.contains("hide")||(a&&a.dataset&&a.dataset.f))return;
+  load();
+});
+window.addEventListener("beforeunload",e=>{if(busySaving){e.preventDefault();e.returnValue=""}});
+(async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$("#login").classList.remove("hide");return}
+  $("#app").classList.remove("hide");
+  await load();
+})();
 </script>
 </body>
 </html>
