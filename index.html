@@ -49,7 +49,7 @@ td textarea{min-height:28px;line-height:18px;max-height:64px;overflow:hidden;res
 td textarea:focus{max-height:none;overflow:auto}
 input::placeholder,textarea::placeholder{color:#a9a69e}
 select.tag{border-radius:999px;font-size:12px}
-.f-unclear{background:var(--hi-bg)!important;color:var(--hi)}.f-multipack,.f-knife{background:var(--mp-bg)!important;color:var(--mp)}.f-wheel{background:var(--wh-bg)!important;color:var(--wh)}.f-low{background:var(--lo-bg)!important;color:var(--lo)}
+.f-ok{background:#d5efd7!important;color:#1f6b27;font-weight:600}.f-unclear{background:var(--hi-bg)!important;color:var(--hi)}.f-multipack,.f-knife{background:var(--mp-bg)!important;color:var(--mp)}.f-wheel{background:var(--wh-bg)!important;color:var(--wh)}.f-low{background:var(--lo-bg)!important;color:var(--lo)}
 tr.recv td{background:var(--ok-bg)}
 tr.picked td{background:var(--acc-bg)!important}
 .lnk{background:none;border:0;padding:4px 0;color:var(--acc);cursor:pointer;text-align:left;font-size:13.5px}
@@ -275,7 +275,7 @@ a.sub{text-decoration:none;padding:0 6px;display:inline-block}a.sub:hover{text-d
 const DEF_LISTS={
   category:["Kitchen","Health & personal care","Cameras, drones & projectors","Toys & collectibles","Power & charging","Lighting","Audio","Home & tools","Gadgets & tech","Clothing & apparel","Unidentified"],
   plan:["Keep","Gift","Sell","Return","PROBLEM","Other"],
-  needs_check:["High – item unclear","High – multipack","High – knife guess","High – wheel spin","Low – soft ID","Low – no trophy shown","Low – name masked"],
+  needs_check:["Checked","High – item unclear","High – multipack","High – knife guess","High – wheel spin","Low – soft ID","Low – no trophy shown","Low – name masked"],
   status:["Draft","Active","Sold","Unsold","Ended","Returned"],
   winner_check:["Won (trophy shown)","Winning at close; bid = order price","Not confirmed"]
 };
@@ -305,7 +305,7 @@ const r2=n=>Math.round(Number(n)*100)/100;
 const money=n=>n==null||n===""||isNaN(n)?"":"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const trunc=(s,n)=>{s=s||"";return s.length>n?s.slice(0,n-1)+"…":s};
 const today=()=>new Date().toLocaleDateString("en-CA");
-const fcls=f=>!f?"":f.includes("unclear")?"f-unclear":f.includes("multipack")?"f-multipack":f.includes("knife")?"f-knife":f.includes("wheel")?"f-wheel":"f-low";
+const fcls=f=>!f?"":f==="Checked"?"f-ok":f.includes("unclear")?"f-unclear":f.includes("multipack")?"f-multipack":f.includes("knife")?"f-knife":f.includes("wheel")?"f-wheel":"f-low";
 const get=(t,k)=>t==="items"?IM.get(String(k)):t==="orders"?OM.get(String(k)):D.listings.find(r=>String(r.item_id)===String(k));
 const keyOf=(t,r)=>String(r[KEY[t]]);
 const hay=(...a)=>a.join(" ").toLowerCase();
@@ -435,6 +435,7 @@ async function load(quiet){
     D={orders:o,items:i,listings:l};
     const lists=(s.data||[]).find(x=>x.key==="lists");
     L=JSON.parse(JSON.stringify(DEF_LISTS));if(lists?.value)for(const k in L)if(Array.isArray(lists.value[k]))L[k]=lists.value[k];
+    if(!L.needs_check.includes("Checked"))L.needs_check.unshift("Checked");
     lastLoad=Date.now();
     VIEW={items:null,orders:null,listings:null};
     buildFilters();rerender(true);
@@ -446,7 +447,7 @@ async function load(quiet){
 function sellers(){return [...new Set(D.orders.map(o=>o.seller).filter(Boolean))].sort()}
 function buildFilters(){
   const f=S.f,sel=(t,k,label,list,extra="")=>`<select data-ff="${t}|${k}"><option value="">${label}</option>${extra}${list.map(x=>`<option value="${esc(x)}"${f[t][k]===x?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
-  const chk=t=>`<select data-ff="${t}|chk"><option value="">Any check status</option>${[["High","Needs check – High"],["Low","Needs check – Low"],["none","No check needed"]].map(([v,l])=>`<option value="${v}"${f[t].chk===v?" selected":""}>${l}</option>`).join("")}</select>`;
+  const chk=t=>`<select data-ff="${t}|chk"><option value="">Any check status</option>${[["High","Needs check – High"],["Low","Needs check – Low"],["Checked","Checked ✓"],["none","No check needed"]].map(([v,l])=>`<option value="${v}"${f[t].chk===v?" selected":""}>${l}</option>`).join("")}</select>`;
   const tools=t=>`<span class="grow"></span><button class="btn pri" data-act="new" data-t="${t}">＋ ${t==="items"?"Item":t==="orders"?"Order":"Listing"}</button><button class="btn" data-act="cols" data-t="${t}">Columns</button><button class="btn" data-act="csv" data-t="${t}">Export CSV</button>`;
   const q=(t,ph)=>`<input type="search" data-ff="${t}|q" placeholder="${ph}" value="${esc(f[t].q||"")}">`;
   const clr=t=>`<button class="btn${Object.entries(f[t]).some(([k,v])=>v&&k!=="status")?"":" hide"}" data-act="clearF" data-t="${t}">Clear filters</button>`;
@@ -727,8 +728,8 @@ function renderBulk(){
   if(!SEL[t]||!SEL[t].size){b.classList.add("hide");document.body.classList.remove("hasbulk");return}
   const n=SEL[t].size,s=(f,label,list,blank)=>`<select data-bulk="${f}"><option value="">${label}</option>${blank?`<option value="__clear__">${blank}</option>`:""}${list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`;
   let h=`<b>${n} selected</b>`;
-  if(t==="items")h+=`<button class="btn" data-bact="rcv1">✓ Received</button><button class="btn" data-bact="rcv0">Not received</button>`+s("category","Category…",L.category)+s("plan","Plan…",L.plan,"No plan")+s("needs_check","Needs check…",L.needs_check,"Clear check")+`<button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
-  if(t==="orders")h+=s("needs_check","Needs check…",L.needs_check,"Clear check")+s("winner_check","Winner check…",L.winner_check,"Clear")+`<button class="btn" data-bact="rcv1">✓ All items received</button><button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
+  if(t==="items")h+=`<button class="btn" data-bact="rcv1">✓ Received</button><button class="btn" data-bact="rcv0">Not received</button>`+s("category","Category…",L.category)+s("plan","Plan…",L.plan,"No plan")+`<button class="btn" data-bact="chk">✓ Checked</button>`+s("needs_check","Needs check…",L.needs_check,"Clear check")+`<button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
+  if(t==="orders")h+=`<button class="btn" data-bact="chk">✓ Checked</button>`+s("needs_check","Needs check…",L.needs_check,"Clear check")+s("winner_check","Winner check…",L.winner_check,"Clear")+`<button class="btn" data-bact="rcv1">✓ All items received</button><button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
   if(t==="listings")h+=s("status","Status…",L.status)+`<button class="btn" data-bact="note">＋ Note</button><button class="btn" data-bact="del">Delete</button>`;
   h+=`<button class="btn" data-bact="none">✕</button>`;
   b.innerHTML=h;b.classList.remove("hide");document.body.classList.add("hasbulk");
@@ -745,6 +746,7 @@ $("#bulk").addEventListener("click",async e=>{
   if(a==="rcv1"||a==="rcv0"){
     const iks=t==="orders"?ks.flatMap(on=>itemsOf(on).map(i=>String(i.id))):ks;
     await run(`${iks.length} items marked ${a==="rcv1"?"received":"not received"}`,async ops=>{await upd(ops,"items",iks.map(k=>({k,patch:{received:a==="rcv1"}})))});return}
+  if(a==="chk"){await run(`${ks.length} ${nm} marked checked`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{needs_check:"Checked"}})))});return}
   if(a==="note"){const txt=await askText(`Add a note to ${ks.length} ${nm}`,"Note (added to the end of each one's notes)");if(!txt)return;
     await run(`Note added to ${ks.length} ${nm}`,async ops=>{await upd(ops,t,ks.map(k=>{const r=get(t,k);return {k,patch:{notes:r.notes?r.notes+"; "+txt:txt}}}))});return}
   if(a==="del"){
