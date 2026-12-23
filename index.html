@@ -120,6 +120,74 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
   .form{grid-template-columns:1fr}
   .w-item,.w-notes{min-width:0}
 }
+
+/* ---------- v3 layout ---------- */
+main{max-width:none;padding:12px 18px;margin:0}
+header{padding:0 18px;gap:6px;min-height:52px}
+header h1{margin:0 18px 0 0}
+header .sp{flex:1}
+nav{gap:2px;align-self:stretch}
+nav .btn{border:0;border-radius:0;background:none;color:var(--mute);padding:0 13px;font-size:14.5px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+nav .btn:hover{color:var(--ink)}
+nav .btn.on{background:none;color:var(--ink);border-color:transparent transparent var(--acc);font-weight:600}
+.stats{margin-bottom:10px}
+.stat.on{border-color:var(--acc);background:var(--acc-bg)}
+.stat.alert b{color:var(--hi)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 13px;font-size:14px;cursor:pointer;border-right:1px solid var(--line);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--bg)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg i{font-style:normal;opacity:.6;margin-left:4px;font-size:12.5px}
+.foot{display:flex;gap:16px;align-items:flex-start;margin-top:7px}
+.foot .count{margin:0 2px;white-space:nowrap;font-weight:600}
+details.help{margin:0}details.help summary{cursor:pointer;color:var(--acc)}
+details.todo{background:var(--mp-bg);border:1px solid #f0d9bd;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+details.todo summary{cursor:pointer;font-weight:600;color:var(--mp)}
+details.todo ul{margin:6px 0 0;padding-left:18px;max-height:30vh;overflow:auto}details.todo li{margin:3px 0}
+td{border-bottom-color:#eeece7}
+td select{appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+td select:hover,td select:focus{appearance:auto;-webkit-appearance:auto}
+td input[type=date].nil:not(:focus):not(:hover){color:transparent}
+td input[type=date]::-webkit-calendar-picker-indicator{opacity:0;margin-left:0}
+td input[type=date]:hover::-webkit-calendar-picker-indicator,td input[type=date]:focus::-webkit-calendar-picker-indicator{opacity:.6}
+td input[type=date]{min-width:0}td input[list]::-webkit-calendar-picker-indicator{display:none!important}
+select.pill{border-radius:999px;font-weight:600;font-size:12.5px;padding:3px 10px;width:auto;max-width:100%;margin-top:2px}
+.pl-green{background:#e3f3e4!important;color:#22692a}.pl-blue{background:#e6edfd!important;color:#2348bd}.pl-pink{background:#f8e8f5!important;color:#94307f}.pl-red{background:var(--hi-bg)!important;color:var(--hi)}.pl-gray{background:var(--lo-bg)!important;color:#55554f}.pl-none{color:#a9a69e;font-weight:400}
+.pill option,.tag option{background:#fff;color:var(--ink);font-weight:400}
+a.sub{text-decoration:none;padding:0 6px;display:inline-block}a.sub:hover{text-decoration:underline}
+@media (min-width:761px){
+  body.app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  body.app #app{flex:1;min-height:0;display:flex;flex-direction:column}
+  body.app main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;width:100%}
+  body.app main>section:not(.hide){flex:1;min-height:0;display:flex;flex-direction:column}
+  body.app main>*{flex-shrink:0}
+  body.app #t-import{overflow:auto}
+  section>.tw{flex:1;min-height:260px;overflow:auto}
+  section>.tw th{position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px 0 var(--line);border-bottom:0;padding:9px 8px;color:#4b4a46;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  table.main{table-layout:fixed}
+  table.main th,table.main td{min-width:0}
+  table.main td{padding:5px 4px;overflow:hidden}
+  table.main td.sel{padding-top:8px}
+  th.num{text-align:right}
+  table.main td.num .ro{text-align:right}
+  table.main td.num input[type=text]{min-width:0}
+  table.main tbody tr:hover td{background:#faf9f6}
+  table.main tbody tr.recv:hover td{background:#e8f3e8}
+  table.main td textarea:not(:focus){max-height:41px;padding-bottom:0}
+  section>.tw th.sel{text-overflow:clip;padding:9px 0}
+  table.main td.sel{padding-top:5px}table.main td.sel input,table.main td input[type=checkbox]{margin:6px 4px}
+  body.hasbulk section>.tw{padding-bottom:64px}
+  #b-cats td{padding:7px 8px}#b-cats tr:hover td{background:#faf9f6}
+  #b-cats tr:last-child td{position:sticky;bottom:0;background:#faf9f6;border-top:1px solid var(--line)}
+}
+@media (max-width:760px){
+  header{padding:8px 10px}header h1{width:100%}nav{overflow-x:auto;flex-wrap:nowrap;width:100%;min-height:40px}header .sp{display:none}
+  main{padding:10px 10px 110px}
+  table.main,table.main tr{width:100%!important;min-width:0!important}table.main colgroup{display:none}
+  .foot{flex-direction:column;gap:6px}.bar .grow{display:none}
+  td input[type=date].nil:not(:focus){color:#a9a69e}
+}
 </style>
 </head>
 <body>
@@ -142,6 +210,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
     <button class="btn" data-tab="listings">Selling</button>
     <button class="btn" data-tab="import">Import</button>
   </nav>
+  <span class="sp"></span>
   <button class="btn" id="undo" title="Undo (Ctrl/Cmd+Z)" disabled>↶ Undo</button>
   <button class="btn" id="refresh" title="Reload from the database">⟳</button>
   <button class="btn" data-act="lists" title="Edit dropdown lists">⚙ Lists</button>
@@ -152,16 +221,14 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
 
   <section id="t-items" data-zone="items">
     <div class="bar" id="fb-items"></div>
-    <div class="tw"><table class="main"><thead id="h-items"></thead><tbody id="b-items"></tbody></table></div>
-    <div class="count" id="c-items"></div>
-    <p class="help">Click any cell to edit – changes save on their own. <kbd>Enter</kbd> saves and moves down, <kbd>Esc</kbd> cancels, <kbd>⋯</kbd> opens the full record. Tick rows to change many at once.</p>
+    <div class="tw"><table class="main" id="tb-items"><colgroup id="g-items"></colgroup><thead id="h-items"></thead><tbody id="b-items"></tbody></table></div>
+    <div class="foot"><div class="count" id="c-items"></div><details class="help"><summary>Tips</summary>Click any cell to edit – changes save on their own. <kbd>Enter</kbd> saves and moves down, <kbd>Esc</kbd> cancels, <kbd>⋯</kbd> opens the full record. Tick rows to change many at once.</details></div>
   </section>
 
   <section id="t-orders" data-zone="orders" class="hide">
     <div class="bar" id="fb-orders"></div>
-    <div class="tw"><table class="main"><thead id="h-orders"></thead><tbody id="b-orders"></tbody></table></div>
-    <div class="count" id="c-orders"></div>
-    <p class="help">Click an order's item count to see and edit its items, add or split items, and re-split the cost. ⚠ means the item costs don't add up to the order total.</p>
+    <div class="tw"><table class="main" id="tb-orders"><colgroup id="g-orders"></colgroup><thead id="h-orders"></thead><tbody id="b-orders"></tbody></table></div>
+    <div class="foot"><div class="count" id="c-orders"></div><details class="help"><summary>Tips</summary>Click an order's item count to see and edit its items, add or split items, and re-split the cost. ⚠ means the item costs don't add up to the order total.</details></div>
   </section>
 
   <section id="t-cats" class="hide">
@@ -171,11 +238,10 @@ kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
 
   <section id="t-listings" data-zone="listings" class="hide">
     <div class="stats" id="sstats"></div>
+    <details class="todo hide" id="todo"><summary></summary><div id="tolist"></div></details>
     <div class="bar" id="fb-listings"></div>
-    <div class="tw"><table class="main"><thead id="h-listings"></thead><tbody id="b-listings"></tbody></table></div>
-    <div class="count" id="c-listings"></div>
-    <p class="help">Earnings = sale + shipping the buyer paid − eBay fees − ad fee − label (filled in automatically until you type your own). Profit = earnings − your cost; cost comes from the linked item unless you enter one.</p>
-    <div class="panel"><h2>Marked "Sell" but not listed yet</h2><div id="tolist" class="muted"></div></div>
+    <div class="tw"><table class="main" id="tb-listings"><colgroup id="g-listings"></colgroup><thead id="h-listings"></thead><tbody id="b-listings"></tbody></table></div>
+    <div class="foot"><div class="count" id="c-listings"></div><details class="help"><summary>Tips</summary>Earnings = sale + shipping the buyer paid − eBay fees − ad fee − label (filled in automatically until you type your own). Profit = earnings − your cost; cost comes from the linked item unless you enter one.</details></div>
   </section>
 
   <section id="t-import" class="hide">
@@ -229,6 +295,7 @@ const store={get(k,d){try{const v=localStorage.getItem("ebt:"+k);return v==null?
 const S=Object.assign({tab:"items",f:{},sort:{},hide:{}},store.get("state",{}));
 for(const t of ["items","orders","listings"]){S.f[t]=S.f[t]||{};}
 S.sort.items=S.sort.items||{k:"",d:1};S.sort.orders=S.sort.orders||{k:"order_date",d:-1};S.sort.listings=S.sort.listings||{k:"listed_date",d:-1};
+if(!S.v3){S.v3=1;S.f.listings.status=S.f.listings.status||"Active"}
 const saveS=()=>store.set("state",S);
 
 /* ---------- helpers ---------- */
@@ -272,7 +339,7 @@ items:[
   {f:"category",l:"Category",ty:"select",list:"category",cls:"w-cat"},
   {f:"plan",l:"Plan",ty:"select",list:"plan",blank:"—",cls:"w-plan"},
   {f:"est_cost",l:"Est. cost",ty:"money"},
-  {f:"live_date",l:"Live date",ty:"ro",v:i=>ord(i)?.live_date},
+  {f:"live_date",l:"Live date",ty:"ro",v:i=>ord(i)?.live_date,html:i=>`<span class="ro" title="${esc(ord(i)?.live_date||"")}">${nice(ord(i)?.live_date)}</span>`},
   {f:"lot",l:"Lot",ty:"text",cls:"w-xs"},
   {f:"unit",l:"Unit",ty:"text",opt:1,cls:"w-sm"},
   {f:"order_number",l:"Order #",ty:"ro",cls:"w-on",v:i=>i.order_number,html:i=>`<button class="lnk" data-open="orders" data-key="${esc(i.order_number)}">${esc(i.order_number)}</button><div class="sub">${esc(ord(i)?.seller||"")}</div>`},
@@ -291,7 +358,7 @@ orders:[
   {f:"n_items",l:"Items",ty:"ro",v:o=>itemsOf(o.order_number).length,html:o=>{const I=itemsOf(o.order_number),s=r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0)),bad=I.length&&o.order_total!=null&&Math.abs(s-Number(o.order_total))>0.015;return `<button class="lnk" data-open="orders" data-key="${esc(o.order_number)}">${I.length} item${I.length===1?"":"s"}</button>${bad?`<div class="sub warn" title="Item costs add up to ${money(s)}, order total is ${money(o.order_total)}">⚠ ${money(s)}</div>`:""}`}},
   {f:"order_number",l:"Order #",ty:"text",key:1,cls:"w-on"},
   {f:"seller",l:"Seller",ty:"text",dl:"dl-sellers"},
-  {f:"winner_check",l:"Winner check",ty:"select",list:"winner_check",blank:"—",opt:1,cls:"w-chk"},
+  {f:"winner_check",l:"Winner check",ty:"select",list:"winner_check",blank:"—",opt:1,hid:1,cls:"w-chk"},
   {f:"needs_check",l:"Needs check",ty:"select",list:"needs_check",blank:"—",tag:1,cls:"w-chk"},
   {f:"notes",l:"Notes",ty:"area",wide:1,cls:"w-notes"}
 ],
@@ -321,7 +388,26 @@ listings:[
   {f:"notes",l:"Notes",ty:"area",wide:1,cls:"w-notes"}
 ]};
 const defOf=(t,f)=>DEFS[t].find(d=>d.f===f);
-function visDefs(t){const h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));return DEFS[t].filter(d=>!h.has(d.f))}
+const WID={
+ items:{received:54,item:[260,3],category:158,plan:92,est_cost:84,live_date:84,lot:64,unit:66,order_number:142,seller:120,listing:130,needs_check:166,notes:[200,2]},
+ orders:{order_date:132,lot:64,live_date:132,item_won:[280,3],winning_bid:84,order_total:90,n_items:86,order_number:148,seller:138,winner_check:170,needs_check:166,notes:[220,2]},
+ listings:{status:98,title:[280,3],item_id:124,list_price:86,best_offer:84,listed_date:132,views:64,watchers:80,sold_date:132,sale_price:86,buyer_shipping:140,ebay_fees:86,ad_fee:80,shipping_label:80,fees:104,earnings:92,cost:86,profit:86,source_item_id:[220,2],buyer:120,sale_order_number:148,sale_status:110,notes:[200,2]}};
+const STATUS_HIDE={Active:["sold_date","sale_price","fees","earnings","profit"],Draft:["sold_date","sale_price","fees","earnings","profit","views","watchers"],Sold:["views","watchers","listed_date"]};
+const hiddenCols=t=>S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f).concat(t==="listings"?STATUS_HIDE[S.f.listings.status]||[]:[]);
+function colgroup(t,vis){
+  let min=74,fr=0;for(const d of vis){const w=WID[t][d.f]??110;if(Array.isArray(w)){min+=w[0];fr+=w[1]}else min+=w}
+  $("#g-"+t).innerHTML=`<col style="width:34px">`+vis.map(d=>{const w=WID[t][d.f]??110;return `<col style="width:${Array.isArray(w)?`calc(${w[0]}px + (100% - ${min}px) * ${(w[1]/fr).toFixed(4)})`:w+"px"}">`}).join("")+`<col style="width:40px">`;
+  $("#tb-"+t).style.minWidth=min+"px";fitCols(t,vis,min,fr);
+}
+function fitCols(t,vis,min,fr){
+  const tw=$("#tb-"+t).parentElement.clientWidth;if(!tw)return;const extra=Math.max(0,tw-min),cs=$("#g-"+t).children;
+  vis.forEach((d,i)=>{const w=WID[t][d.f]??110;cs[i+1].style.width=(Array.isArray(w)?Math.floor(w[0]+extra*w[1]/fr):w)+"px"});
+}
+window.addEventListener("resize",()=>{for(const t of ["items","orders","listings"])if(VIEW[t]&&S.tab===t)colgroup(t,visDefs(t))});
+const PILL={plan:{Keep:"pl-green",Gift:"pl-pink",Sell:"pl-blue",Return:"pl-red",PROBLEM:"pl-red"},status:{Active:"pl-blue",Sold:"pl-green",Returned:"pl-red"}};
+const pillCls=(f,v)=>!v?"pill pl-none":"pill "+(PILL[f][v]||"pl-gray");
+const nice=d=>{if(!d)return "";const x=new Date(d+"T12:00:00");return isNaN(x)?d:x.toLocaleDateString("en-US",{month:"short",day:"numeric"})};
+function visDefs(t){const h=new Set(hiddenCols(t));return DEFS[t].filter(d=>!h.has(d.f))}
 
 function cellHTML(t,d,r,zone){
   const v=d.v?d.v(r):r[d.f];
@@ -333,10 +419,10 @@ function cellHTML(t,d,r,zone){
   switch(d.ty){
     case"check":return `<input type="checkbox" data-f="${d.f}"${v?" checked":""} aria-label="${esc(d.l)}">`;
     case"text":return `<input type="text" data-f="${d.f}" value="${esc(v)}"${d.dl?` list="${d.dl}"`:""}>`;
-    case"area":return `<textarea data-f="${d.f}" rows="1">${esc(v)}</textarea>`;
-    case"money":case"int":{const ph=d.ph?d.ph(r):"";return `<input type="text" inputmode="decimal" data-f="${d.f}" data-ty="num" value="${v==null?"":d.ty==="money"?Number(v).toFixed(2):v}"${ph?` placeholder="${esc(ph)}" title="Calculated: ${esc(ph)} – type to override"`:""}>`}
-    case"date":return `<input type="date" data-f="${d.f}" value="${esc(v||"")}">`;
-    case"select":return `<select data-f="${d.f}"${d.tag?` class="tag ${fcls(v)}"`:""}>${opts(L[d.list],v,d.blank,true)}</select>`;
+    case"area":return `<textarea data-f="${d.f}" rows="1"${zone!=="dr"&&(v||"").length>45?` title="${esc(v)}"`:""}>${esc(v)}</textarea>`;
+    case"money":case"int":{const ph=d.ph?d.ph(r):"";return `<input type="text" inputmode="decimal" data-f="${d.f}" data-ty="num" value="${v==null?"":d.ty==="money"?money(v):v}"${ph?` placeholder="${d.ty==="money"?money(ph):esc(ph)}" title="Calculated: ${esc(ph)} – type to override"`:""}>`}
+    case"date":return `<input type="date" class="${v?"":"nil"}" data-f="${d.f}" value="${esc(v||"")}">`;
+    case"select":return `<select data-f="${d.f}"${d.tag?` class="tag ${fcls(v)}"`:PILL[d.f]&&zone!=="dr"?` class="${pillCls(d.f,v)}"`:""}>${opts(L[d.list],v,d.blank,true)}</select>`;
     default:return `<span class="ro">${esc(v??"")}</span>`;
   }
 }
@@ -363,10 +449,11 @@ function buildFilters(){
   const chk=t=>`<select data-ff="${t}|chk"><option value="">Any check status</option>${[["High","Needs check – High"],["Low","Needs check – Low"],["none","No check needed"]].map(([v,l])=>`<option value="${v}"${f[t].chk===v?" selected":""}>${l}</option>`).join("")}</select>`;
   const tools=t=>`<span class="grow"></span><button class="btn pri" data-act="new" data-t="${t}">＋ ${t==="items"?"Item":t==="orders"?"Order":"Listing"}</button><button class="btn" data-act="cols" data-t="${t}">Columns</button><button class="btn" data-act="csv" data-t="${t}">Export CSV</button>`;
   const q=(t,ph)=>`<input type="search" data-ff="${t}|q" placeholder="${ph}" value="${esc(f[t].q||"")}">`;
-  const clr=t=>`<button class="btn${Object.values(f[t]).some(Boolean)?"":" hide"}" data-act="clearF" data-t="${t}">Clear filters</button>`;
+  const clr=t=>`<button class="btn${Object.entries(f[t]).some(([k,v])=>v&&k!=="status")?"":" hide"}" data-act="clearF" data-t="${t}">Clear filters</button>`;
+  const seg=()=>{const n=v=>D.listings.filter(l=>l.status===v).length,cur=f.listings.status||"";const o=L.status.filter(v=>v===cur||n(v));return `<span class="seg">${o.map(v=>`<button data-seg="${esc(v)}" class="${v===cur?"on":""}">${esc(v)}<i>${n(v)}</i></button>`).join("")}<button data-seg="" class="${cur?"":"on"}">All<i>${D.listings.length}</i></button></span>`};
   $("#fb-items").innerHTML=q("items","Search items, lot, order #, notes…")+sel("items","cat","All categories",L.category)+sel("items","plan","Any plan",L.plan,`<option value="none"${f.items.plan==="none"?" selected":""}>No plan yet</option>`)+chk("items")+`<select data-ff="items|rcv"><option value="">Received or not</option><option value="no"${f.items.rcv==="no"?" selected":""}>Not received</option><option value="yes"${f.items.rcv==="yes"?" selected":""}>Received</option></select>`+sel("items","seller","All sellers",sellers())+clr("items")+tools("items");
   $("#fb-orders").innerHTML=q("orders","Search orders…")+chk("orders")+sel("orders","seller","All sellers",sellers())+`<select data-ff="orders|mis"><option value="">Any cost split</option><option value="yes"${f.orders.mis==="yes"?" selected":""}>⚠ Costs don't add up</option></select>`+clr("orders")+tools("orders");
-  $("#fb-listings").innerHTML=q("listings","Search listings…")+sel("listings","status","All statuses",L.status)+`<select data-ff="listings|linked"><option value="">Linked or not</option><option value="yes"${f.listings.linked==="yes"?" selected":""}>Linked to a win</option><option value="no"${f.listings.linked==="no"?" selected":""}>Not linked</option></select>`+clr("listings")+tools("listings");
+  $("#fb-listings").innerHTML=q("listings","Search listings…")+seg()+`<select data-ff="listings|linked"><option value="">Linked or not</option><option value="yes"${f.listings.linked==="yes"?" selected":""}>Linked to a win</option><option value="no"${f.listings.linked==="no"?" selected":""}>Not linked</option></select>`+clr("listings")+tools("listings");
   $("#dl-sellers").innerHTML=sellers().map(s=>`<option value="${esc(s)}">`).join("");
 }
 const costMismatch=o=>{const I=itemsOf(o.order_number);if(!I.length||o.order_total==null)return false;return Math.abs(r2(I.reduce((a,i)=>a+Number(i.est_cost||0),0))-Number(o.order_total))>0.015};
@@ -415,13 +502,14 @@ function renderTable(t,refilter){
   }
   const rows=VIEW[t].map(k=>get(t,k)).filter(Boolean);VIEW[t]=rows.map(r=>keyOf(t,r));
   const vis=visDefs(t),cf=capFocus();
+  colgroup(t,vis);
   const allOn=rows.length&&rows.every(r=>SEL[t].has(keyOf(t,r)));
-  $("#h-"+t).innerHTML=`<tr><th class="sel"><input type="checkbox" class="allsel" data-t="${t}"${allOn?" checked":""} aria-label="Select all shown"></th>${vis.map(d=>`<th data-sort="${d.f}" data-t="${t}" class="${d.cls||""}">${esc(d.l)}${S.sort[t].k===d.f?(S.sort[t].d>0?" ▲":" ▼"):""}</th>`).join("")}<th class="op"></th></tr>`;
+  $("#h-"+t).innerHTML=`<tr><th class="sel"><input type="checkbox" class="allsel" data-t="${t}"${allOn?" checked":""} aria-label="Select all shown"></th>${vis.map(d=>`<th data-sort="${d.f}" data-t="${t}" title="Sort by ${esc(d.l)}" class="${["money","int"].includes(d.ty)||d.num?"num ":""}${d.cls||""}">${esc(d.l)}${S.sort[t].k===d.f?(S.sort[t].d>0?" ▲":" ▼"):""}</th>`).join("")}<th class="op"></th></tr>`;
   $("#b-"+t).innerHTML=rows.length?rows.map(r=>rowHTML(t,r,vis)).join(""):`<tr><td colspan="${vis.length+2}" class="muted" style="padding:14px">Nothing matches these filters.</td></tr>`;
   restFocus(cf);
   const sum=t==="items"?" · "+money(r2(rows.reduce((a,i)=>a+Number(i.est_cost||0),0)))+" est. cost":t==="orders"?" · "+money(r2(rows.reduce((a,o)=>a+Number(o.order_total||0),0)))+" total":" · "+money(r2(rows.reduce((a,l)=>a+Number(l.list_price||0),0)))+" listed";
   $("#c-"+t).textContent=`${rows.length} of ${D[t].length} ${NAME[t][1]}${sum}`;
-  DIRTY.delete(t);
+  DIRTY.delete(t);markStats();
 }
 function stats(){
   const I=D.items,O=D.orders;
@@ -443,6 +531,7 @@ function renderSellingExtras(){
   const known=sold.filter(l=>profit(l)!=null),prof=known.reduce((a,l)=>a+profit(l),0);
   $("#sstats").innerHTML=[[act.length,"active listings",'listings:{"status":"Active"}'],[money(r2(act.reduce((a,l)=>a+Number(l.list_price||0),0))),"listed value",'listings:{"status":"Active"}'],[sold.length,"sold",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+Number(l.sale_price||0),0))),"sales",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+lfees(l),0))),"fees + labels",'listings:{"status":"Sold"}'],[money(r2(sold.reduce((a,l)=>a+Number(earn(l)||0),0))),"earnings",'listings:{"status":"Sold"}'],[known.length?money(r2(prof)):"—",`profit (${known.length} of ${sold.length} with a cost)`,'listings:{"status":"Sold"}']].map(([b,l,go])=>`<button class="stat" data-go="${esc(go)}"><b>${esc(b)}</b><span>${esc(l)}</span></button>`).join("");
   const tl=D.items.filter(i=>i.plan==="Sell"&&!LBI.has(String(i.id)));
+  $("#todo").classList.toggle("hide",!tl.length);$("#todo summary").textContent=`${tl.length} item${tl.length===1?"":"s"} marked Sell but not listed yet`;
   $("#tolist").innerHTML=tl.length?"<ul>"+tl.map(i=>`<li><button class="lnk" data-open="items" data-key="${i.id}">${esc(i.item)}</button> <span class="muted">(${esc(i.lot||"")} · ${esc(ord(i)?.live_date||"")} · cost ${money(i.est_cost)})</span> <button class="btn" style="padding:2px 8px;font-size:12.5px" data-act="newListing" data-id="${i.id}">＋ Create listing</button></li>`).join("")+"</ul>":"Nothing waiting – every item marked Sell has a listing.";
 }
 function rerender(refilter){
@@ -453,13 +542,15 @@ function rerender(refilter){
 }
 function showTab(t,refilter){
   S.tab=t;saveS();
+  $("#stats").classList.toggle("hide",t==="listings"||t==="import");
   $$("nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   for(const x of ["items","orders","cats","listings","import"])$("#t-"+x).classList.toggle("hide",x!==t);
   if(["items","orders","listings"].includes(t)&&(DIRTY.has(t)||refilter))renderTable(t,refilter);
   if(t==="listings")renderSellingExtras();
   if(t==="cats"&&DIRTY.has("cats"))renderCats();
-  renderBulk();
+  renderBulk();markStats();
 }
+function markStats(){$$("[data-go].stat").forEach(b=>{const g=b.dataset.go,i=g.indexOf(":"),k=g.slice(0,i),a=g.slice(i+1);let on=false;if(k!=="tab"&&k===S.tab){const f=JSON.stringify(Object.fromEntries(Object.entries(S.f[k]).filter(x=>x[1]).sort()));on=a!=="{}"&&f===a}b.classList.toggle("on",on)})}
 
 /* ---------- saving (all changes go through here, with undo) ---------- */
 const stamp=r=>({...r,updated_at:new Date().toISOString()});
@@ -577,7 +668,7 @@ document.addEventListener("change",async e=>{
   if(el.classList.contains("rowsel"))return;
   if(el.classList.contains("allsel")){const t=el.dataset.t;VIEW[t].forEach(k=>el.checked?SEL[t].add(k):SEL[t].delete(k));renderTable(t);renderBulk();return}
   if(el.dataset.ff){if(el.type==="search")return;const [t,k]=el.dataset.ff.split("|");S.f[t][k]=el.value||undefined;saveS();renderTable(t,true);buildFilters();renderBulk();return}
-  if(el.dataset.col){const t=el.dataset.t,h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));el.checked?h.delete(el.dataset.col):h.add(el.dataset.col);S.hide[t]=[...h];saveS();renderTable(t);return}
+  if(el.dataset.col){const t=el.dataset.t,h=new Set(hiddenCols(t));el.checked?h.delete(el.dataset.col):h.add(el.dataset.col);S.hide[t]=[...h];saveS();renderTable(t);return}
   const f=el.dataset.f;if(!f)return;
   const host=el.closest("[data-t][data-k]");if(!host)return;
   const t=host.dataset.t,k=host.dataset.k,r=get(t,k);if(!r)return;
@@ -598,17 +689,18 @@ document.addEventListener("change",async e=>{
     await upd(ops,t,[{k,patch:{[f]:v}}]);
     if(t==="listings"&&f==="status"&&v==="Sold"&&!r.sold_date)await upd(ops,t,[{k:r.item_id,patch:{sold_date:today()}}]);
     if(t==="listings"&&f==="status"&&v==="Active"&&!r.listed_date)await upd(ops,t,[{k:r.item_id,patch:{listed_date:today()}}]);
+    if(t==="listings"&&f==="status"&&v==="Sold"&&!host.closest("#dr"))setTimeout(()=>openDrawer("listings",r.item_id),60);
   },t==="orders"&&f==="order_total"&&itemsOf(r.order_number).length?[{label:"Re-split item costs",fn:()=>resplit(r.order_number)}]:extra);
 });
 document.addEventListener("input",e=>{
   const el=e.target;
-  if(el.dataset.ff&&el.type==="search"){const [t,k]=el.dataset.ff.split("|");S.f[t][k]=el.value||undefined;saveS();$(`#fb-${t} [data-act="clearF"]`).classList.toggle("hide",!Object.values(S.f[t]).some(Boolean));clearTimeout(el._h);el._h=setTimeout(()=>{renderTable(t,true);renderBulk()},180)}
+  if(el.dataset.ff&&el.type==="search"){const [t,k]=el.dataset.ff.split("|");S.f[t][k]=el.value||undefined;saveS();$(`#fb-${t} [data-act="clearF"]`).classList.toggle("hide",!Object.entries(S.f[t]).some(([k,v])=>v&&k!=="status"));clearTimeout(el._h);el._h=setTimeout(()=>{renderTable(t,true);renderBulk()},180)}
 });
 document.addEventListener("keydown",e=>{
   const el=e.target;
   if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!["INPUT","TEXTAREA","SELECT"].includes(el.tagName)&&$("#mw").classList.contains("hide")){e.preventDefault();undo();return}
   if(e.key==="Escape"){
-    if(el.dataset&&el.dataset.f){const h=el.closest("[data-t][data-k]"),r=h&&get(h.dataset.t,h.dataset.k);if(r&&el.type!=="checkbox"&&el.tagName!=="SELECT"){const d=defOf(h.dataset.t,el.dataset.f);el.value=r[el.dataset.f]==null?"":d?.ty==="money"?Number(r[el.dataset.f]).toFixed(2):r[el.dataset.f]}el.blur();return}
+    if(el.dataset&&el.dataset.f){const h=el.closest("[data-t][data-k]"),r=h&&get(h.dataset.t,h.dataset.k);if(r&&el.type!=="checkbox"&&el.tagName!=="SELECT"){const d=defOf(h.dataset.t,el.dataset.f);el.value=r[el.dataset.f]==null?"":d?.ty==="money"?money(r[el.dataset.f]):r[el.dataset.f]}el.blur();return}
     if(!$("#pop").classList.contains("hide")){hidePop();return}
     if(DRAWER&&$("#mw").classList.contains("hide")){closeDrawer();return}
   }
@@ -844,9 +936,10 @@ function csv(t){
 
 /* ---------- clicks ---------- */
 document.addEventListener("click",async e=>{
+  const sg=e.target.closest("[data-seg]");if(sg){S.f.listings.status=sg.dataset.seg||undefined;saveS();buildFilters();renderTable("listings",true);renderSellingExtras();renderBulk();return}
   const op=e.target.closest("[data-open]");if(op){e.preventDefault();openDrawer(op.dataset.open,op.dataset.key);return}
   const go=e.target.closest("[data-go]");if(go){const g=go.dataset.go,i=g.indexOf(":"),kind=g.slice(0,i),arg=g.slice(i+1);
-    if(kind==="tab"){showTab(arg)}else{S.f[kind]=JSON.parse(arg);saveS();buildFilters();showTab(kind,true)}window.scrollTo({top:0});return}
+    if(kind==="tab"){showTab(arg)}else{S.f[kind]=JSON.parse(arg);saveS();buildFilters();showTab(kind,true)}window.scrollTo({top:0});$$(".tw").forEach(x=>x.scrollTop=0);return}
   const th=e.target.closest("th[data-sort]");if(th){const t=th.dataset.t,k=th.dataset.sort,s=S.sort[t];S.sort[t]={k,d:s.k===k?-s.d:1};saveS();renderTable(t,true);return}
   const tb=e.target.closest("nav [data-tab]");if(tb){showTab(tb.dataset.tab);return}
   const a=e.target.closest("[data-act]");if(!a)return;
@@ -855,7 +948,7 @@ document.addEventListener("click",async e=>{
   else if(act==="undo")undo();
   else if(act==="new"){const t=a.dataset.t;if(t==="orders")newOrder();else if(t==="items")addItem(DRAWER?.t==="orders"?DRAWER.k:undefined);else newListing()}
   else if(act==="newOrder")newOrder();
-  else if(act==="cols"){const t=a.dataset.t,h=new Set(S.hide[t]??DEFS[t].filter(d=>d.hid).map(d=>d.f));showPop(a,`<div style="font-size:12px;color:var(--mute);margin-bottom:4px">Show columns</div>`+DEFS[t].filter(d=>d.opt||d.hid||!["item","title"].includes(d.f)).filter(d=>!["item","title"].includes(d.f)).map(d=>`<label><input type="checkbox" data-col="${d.f}" data-t="${t}"${h.has(d.f)?"":" checked"}> ${esc(d.l)}</label>`).join(""))}
+  else if(act==="cols"){const t=a.dataset.t,h=new Set(hiddenCols(t));showPop(a,`<div style="font-size:12px;color:var(--mute);margin-bottom:4px">Show columns</div>`+DEFS[t].filter(d=>d.opt||d.hid||!["item","title"].includes(d.f)).filter(d=>!["item","title"].includes(d.f)).map(d=>`<label><input type="checkbox" data-col="${d.f}" data-t="${t}"${h.has(d.f)?"":" checked"}> ${esc(d.l)}</label>`).join(""))}
   else if(act==="csv")csv(a.dataset.t);
   else if(act==="clearF"){S.f[a.dataset.t]={};saveS();buildFilters();renderTable(a.dataset.t,true);renderBulk()}
   else if(act==="lists")editLists();
@@ -913,7 +1006,7 @@ window.addEventListener("beforeunload",e=>{if(busySaving){e.preventDefault();e.r
 (async()=>{
   const {data:{session}}=await sb.auth.getSession();
   if(!session){$("#login").classList.remove("hide");return}
-  $("#app").classList.remove("hide");
+  $("#app").classList.remove("hide");document.body.classList.add("app");
   await load();
 })();
 </script>
