@@ -228,7 +228,7 @@ a.sub{text-decoration:none;padding:0 6px;display:inline-block}a.sub:hover{text-d
   <section id="t-orders" data-zone="orders" class="hide">
     <div class="bar" id="fb-orders"></div>
     <div class="tw"><table class="main" id="tb-orders"><colgroup id="g-orders"></colgroup><thead id="h-orders"></thead><tbody id="b-orders"></tbody></table></div>
-    <div class="foot"><div class="count" id="c-orders"></div><details class="help"><summary>Tips</summary>Click an order's item count to see and edit its items, add or split items, and re-split the cost. ⚠ means the item costs don't add up to the order total.</details></div>
+    <div class="foot"><div class="count" id="c-orders"></div><details class="help"><summary>Tips</summary>Click an order's item count to see and edit its items, add or split items, and re-split the cost. ⚠ means the item costs don't add up to the order total. Marking an order Checked marks all its items Checked; once every flagged item is Checked, the order is too. Item names, lot numbers and totals also update on both tabs; for a multi-item order, separate names with a semicolon.</details></div>
   </section>
 
   <section id="t-cats" class="hide">
@@ -622,8 +622,8 @@ async function revert(op){
 }
 let busySaving=0;
 async function run(label,fn,extraActs){
-  const ops=[];busySaving++;
-  try{await fn(ops)}
+  const ops=[];busySaving++;indexes();const names0=new Map(D.orders.map(o=>[String(o.order_number),namesOf(o.order_number)]));
+  try{await fn(ops);await syncNames(ops,names0)}
   catch(e){busySaving--;toast("Not saved: "+(e.message||e));if(ops.length)UNDO.push({label:label+" (partly)",ops});await load();return false}
   busySaving--;
   if(ops.length){UNDO.push({label,ops});if(UNDO.length>150)UNDO.shift()}
@@ -650,6 +650,46 @@ function splitChanges(on){
   return I.map((i,k)=>({k:i.id,patch:{est_cost:k<n-1?each:r2(tot-each*(n-1))}}));
 }
 const resplit=on=>run("Cost split evenly across "+itemsOf(on).length+" items",async ops=>{await upd(ops,"items",splitChanges(on))});
+
+/* ---------- keep order and item check status in step ---------- */
+const openFlag=v=>!!v&&v!=="Checked";
+async function syncChecks(ops,t,ks,v){
+  if(t==="orders"){
+    if(v==="Checked")await upd(ops,"items",ks.flatMap(on=>itemsOf(on)).map(i=>({k:i.id,patch:{needs_check:"Checked"}})));
+  }else if(t==="items"){
+    const ch=[];
+    for(const on of new Set(ks.map(k=>get("items",k)?.order_number))){
+      const o=OM.get(on),I=itemsOf(on);if(!o)continue;
+      if(openFlag(v)){if(o.needs_check==="Checked")ch.push({k:on,patch:{needs_check:v}})}
+      else if(!I.some(i=>openFlag(i.needs_check))&&I.some(i=>i.needs_check==="Checked"))ch.push({k:on,patch:{needs_check:"Checked"}});
+    }
+    await upd(ops,"orders",ch);
+  }
+}
+
+/* ---------- keep the other shared details in step ---------- */
+const namesOf=on=>itemsOf(on).map(i=>i.item||"");
+function mergeWon(won,before,after){
+  won=won||"";if(!won||won===before.join("; "))return after.join("; ");
+  const add=after.slice(),gone=[];for(const n of before){const i=add.indexOf(n);i>=0?add.splice(i,1):gone.push(n)}
+  if(!gone.length&&!add.length)return won;
+  if(!gone.length)return won+"; "+add.join("; ");
+  if(gone.some(n=>!n||!won.includes(n)))return after.join("; ");
+  let first=true;for(const n of gone){if(first&&add.length)won=won.split(n);else won=won.split(n);const head=won.shift(),rest=won.join(n);won=first&&add.length?head+add.join("; ")+rest:(head.replace(/;\s*$/,"")+(rest.trim()?(head.trim()?"; ":"")+rest.replace(/^\s*;\s*/,""):""));first=false}
+  return won.replace(/([:–-])\s*;\s*/g,"$1 ").trim();
+}
+async function syncNames(ops,before){
+  indexes();const edited=new Set(ops.filter(o=>o.kind==="update"&&o.t==="orders").flatMap(o=>o.rows.filter(x=>"item_won" in x.after).map(x=>String(x.after.order_number||x.k)))),ch=[];
+  for(const [on,b] of before){const o=OM.get(on);if(!o||edited.has(on))continue;const a=namesOf(on);if(!a.length||a.slice().sort().join("\n")===b.slice().sort().join("\n"))continue;ch.push({k:on,patch:{item_won:mergeWon(o.item_won,b,a)}})}
+  await upd(ops,"orders",ch);
+}
+async function syncField(ops,t,k,f,v){
+  if(f==="needs_check")return syncChecks(ops,t,[k],v);
+  if(f==="lot"){const on=t==="orders"?k:get("items",k)?.order_number;if(t==="items"&&OM.get(on))await upd(ops,"orders",[{k:on,patch:{lot:v}}]);if(t!=="listings")await upd(ops,"items",itemsOf(on).map(i=>({k:i.id,patch:{lot:v}})));return}
+  if(t==="orders"&&f==="item_won"&&v){const I=itemsOf(k),p=I.length===1?[v]:v.split(/;\s+/);if(I.length&&p.length===I.length)await upd(ops,"items",I.map((i,n)=>({k:i.id,patch:{item:p[n].trim()||i.item}})));return}
+  if(t==="orders"&&f==="order_total"&&v!=null){const I=itemsOf(k),sum=I.reduce((a,i)=>a+Number(i.est_cost||0),0);if(!I.length)return;if(!(sum>0))return upd(ops,"items",splitChanges(k));let left=Number(v);await upd(ops,"items",I.map((i,n)=>{const c=n<I.length-1?r2(Number(i.est_cost||0)*v/sum):r2(left);left-=c;return {k:i.id,patch:{est_cost:c}}}));return}
+  if(t==="listings"&&f==="source_item_id"&&v!=null&&get("items",v)?.plan!=="Sell")await upd(ops,"items",[{k:v,patch:{plan:"Sell"}}]);
+}
 
 /* ---------- inline editing ---------- */
 function readVal(el){
@@ -688,10 +728,11 @@ document.addEventListener("change",async e=>{
   const extra=[];
   await run(label,async ops=>{
     await upd(ops,t,[{k,patch:{[f]:v}}]);
+    await syncField(ops,t,k,f,v);
     if(t==="listings"&&f==="status"&&v==="Sold"&&!r.sold_date)await upd(ops,t,[{k:r.item_id,patch:{sold_date:today()}}]);
     if(t==="listings"&&f==="status"&&v==="Active"&&!r.listed_date)await upd(ops,t,[{k:r.item_id,patch:{listed_date:today()}}]);
     if(t==="listings"&&f==="status"&&v==="Sold"&&!host.closest("#dr"))setTimeout(()=>openDrawer("listings",r.item_id),60);
-  },t==="orders"&&f==="order_total"&&itemsOf(r.order_number).length?[{label:"Re-split item costs",fn:()=>resplit(r.order_number)}]:extra);
+  },t==="orders"&&f==="order_total"&&itemsOf(r.order_number).length?[{label:"Split evenly instead",fn:()=>resplit(r.order_number)}]:extra);
 });
 document.addEventListener("input",e=>{
   const el=e.target;
@@ -737,7 +778,7 @@ function renderBulk(){
 $("#bulk").addEventListener("change",async e=>{
   const s=e.target.closest("[data-bulk]");if(!s||!s.value)return;
   const t=S.tab,f=s.dataset.bulk,v=s.value==="__clear__"?null:s.value,ks=[...SEL[t]];
-  await run(`${f.replace("_"," ")} set on ${ks.length} ${NAME[t][ks.length===1?0:1]}`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{[f]:v}})))});
+  await run(`${f.replace("_"," ")} set on ${ks.length} ${NAME[t][ks.length===1?0:1]}`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{[f]:v}})));if(f==="needs_check")await syncChecks(ops,t,ks,v)});
 });
 $("#bulk").addEventListener("click",async e=>{
   const b=e.target.closest("[data-bact]");if(!b)return;
@@ -746,7 +787,7 @@ $("#bulk").addEventListener("click",async e=>{
   if(a==="rcv1"||a==="rcv0"){
     const iks=t==="orders"?ks.flatMap(on=>itemsOf(on).map(i=>String(i.id))):ks;
     await run(`${iks.length} items marked ${a==="rcv1"?"received":"not received"}`,async ops=>{await upd(ops,"items",iks.map(k=>({k,patch:{received:a==="rcv1"}})))});return}
-  if(a==="chk"){await run(`${ks.length} ${nm} marked checked`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{needs_check:"Checked"}})))});return}
+  if(a==="chk"){await run(`${ks.length} ${nm} marked checked`,async ops=>{await upd(ops,t,ks.map(k=>({k,patch:{needs_check:"Checked"}})));await syncChecks(ops,t,ks,"Checked")});return}
   if(a==="note"){const txt=await askText(`Add a note to ${ks.length} ${nm}`,"Note (added to the end of each one's notes)");if(!txt)return;
     await run(`Note added to ${ks.length} ${nm}`,async ops=>{await upd(ops,t,ks.map(k=>{const r=get(t,k);return {k,patch:{notes:r.notes?r.notes+"; "+txt:txt}}}))});return}
   if(a==="del"){
